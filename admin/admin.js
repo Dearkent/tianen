@@ -1,0 +1,5 @@
+'use strict';
+const token=document.querySelector('#token'),out=document.querySelector('#result'),buttons=[...document.querySelectorAll('button')];let busy=false;
+async function execute(action,payload){if(busy)return;busy=true;buttons.forEach(b=>b.disabled=true);out.textContent='处理中…';try{const response=await fetch('/api',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token.value},body:JSON.stringify({action,payload}),signal:AbortSignal.timeout(10000)});const result=await response.json();out.textContent=JSON.stringify(result,null,2);}catch{out.textContent='请求失败或超时。请先查询状态；库存重试须使用原操作编号。';}finally{busy=false;buttons.forEach(b=>b.disabled=false);}}
+document.querySelectorAll('[data-action]').forEach(b=>b.addEventListener('click',()=>execute(b.dataset.action,{})));
+document.querySelector('#submit').addEventListener('click',()=>{try{execute(document.querySelector('#action').value,JSON.parse(document.querySelector('#payload').value));}catch{out.textContent='JSON 参数格式错误';}});
