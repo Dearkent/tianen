@@ -1,7 +1,7 @@
 const t=require('node:test'),a=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');const theme=require('../miniprogram/core/theme'),motion=require('../miniprogram/core/motion');const root=path.join(__dirname,'../miniprogram');const app=require('../miniprogram/app.json');
 t('all five navigation tabs and seven routes exist',()=>{a.equal(app.tabBar.list.length,5);a.equal(app.pages.length,7);for(const p of app.pages){a.ok(fs.existsSync(path.join(root,p+'.js')));a.ok(fs.existsSync(path.join(root,p+'.wxml')));}for(const p of app.tabBar.list)a.ok(app.pages.includes(p.pagePath));});
-t('theme catalog has default plus four seasons',()=>a.equal(theme.themes.length,5));
-t('invalid settings safe default',()=>a.deepEqual(theme.normalize({theme:'bad',scale:999,reduced:'false'}),{theme:'jade',scale:100,reduced:true}));
+t('theme catalog has Song plus jade and four seasons',()=>a.equal(theme.themes.length,6));
+t('invalid settings safe default',()=>a.deepEqual(theme.normalize({theme:'bad',scale:999,reduced:'false'}),{theme:'song',scale:100,reduced:true}));
 t('font range supported',()=>{for(const n of [100,115,130,150])a.equal(theme.normalize({scale:n}).scale,n);});
 t('storage round trip and migration',()=>{const m=new Map([['te-reduce-motion',false]]);const s={getStorageSync:k=>m.get(k),setStorageSync:(k,v)=>m.set(k,v)};a.equal(theme.settings(s).reduced,false);theme.save(s,{theme:'spring',scale:150,reduced:true});a.deepEqual(theme.settings(s),{theme:'spring',scale:150,reduced:true});});
 t('storage failure defaults safe',()=>a.equal(theme.settings({getStorageSync(){throw Error()}}).reduced,true));

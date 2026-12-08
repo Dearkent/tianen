@@ -1,8 +1,8 @@
 {
-  "name": "tianen-yidi-v02",
-  "version": "0.2.0",
-  "private": true,
-  "scripts": {
-    "test": "node --test tests/*.test.cjs"
-  }
+    "name":  "tianen-yidi-v03",
+    "version":  "0.3.0",
+    "private":  true,
+    "scripts":  {
+                    "test":  "node --test tests/*.test.cjs"
+                }
 }
