@@ -1,0 +1,2 @@
+CREATE TABLE stock_requests(actor_id TEXT NOT NULL REFERENCES accounts(id),idem TEXT NOT NULL,request_hash TEXT NOT NULL,result_stock INTEGER NOT NULL CHECK(result_stock>=0),PRIMARY KEY(actor_id,idem)) STRICT;
+PRAGMA user_version=3;
