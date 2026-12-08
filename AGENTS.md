@@ -7,3 +7,6 @@
 - 真实支付、真实微信通知和健康数据采集默认关闭；不得上传密钥、真实用户数据、未授权字体或第三方素材。
 - 先生成试验图：`node tools/render-ink-art.cjs miniprogram/assets/song`，再运行 `node --test tests/*.test.cjs`。图像可重生成，初次同步不含 PNG 文件。
 - 源码测试通过不等于微信编译、真机、用户审美或生产验收；不得虚报。
+
+## 商城研发避坑门禁
+开发前读 docs/release-gates-v1.json、docs/v0.7-safety-review.md；开发后逐项提供正反向测试证据。前10项适用项未通过不得上线；所有发布门禁均须审查。支付、退款、对账、支付关单证明及平台资质未完成时禁止真实支付和发布。不能用库存对账代替资金对账，不能把本地服务测试当HTTP/真机验收。运行 node tools/check-release.cjs --release，原型必须拒绝发布。

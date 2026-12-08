@@ -1,0 +1,181 @@
+{
+  "schema": 1,
+  "mode": "prototype",
+  "productionEnabled": false,
+  "gates": [
+    {
+      "id": "01",
+      "name": "服务端价格优惠运费",
+      "status": "partial",
+      "evidence": "整数分报价已测，优惠运费待实现"
+    },
+    {
+      "id": "02",
+      "name": "整数金额",
+      "status": "partial",
+      "evidence": "订单已测，支付退款待验"
+    },
+    {
+      "id": "03",
+      "name": "支付回调幂等",
+      "status": "blocked",
+      "evidence": "未实现"
+    },
+    {
+      "id": "04",
+      "name": "回调验签",
+      "status": "blocked",
+      "evidence": "未实现"
+    },
+    {
+      "id": "05",
+      "name": "退款状态机",
+      "status": "blocked",
+      "evidence": "未实现"
+    },
+    {
+      "id": "06",
+      "name": "支付对账",
+      "status": "blocked",
+      "evidence": "未实现"
+    },
+    {
+      "id": "07",
+      "name": "链上收款条件项",
+      "status": "excluded",
+      "evidence": "项目禁止代币及链上支付，发布前核查无入口"
+    },
+    {
+      "id": "08",
+      "name": "原子库存扣减",
+      "status": "partial",
+      "evidence": "本地并发测试，生产压测待验"
+    },
+    {
+      "id": "09",
+      "name": "订单状态机与审计",
+      "status": "partial",
+      "evidence": "预占取消已测，支付履约未实现"
+    },
+    {
+      "id": "10",
+      "name": "超时关单",
+      "status": "partial",
+      "evidence": "内部释放已测，真实调度及支付关闭证明未实现"
+    },
+    {
+      "id": "11",
+      "name": "服务端鉴权",
+      "status": "partial",
+      "evidence": "本地角色已测，真实身份及HTTP待验"
+    },
+    {
+      "id": "12",
+      "name": "订单归属",
+      "status": "partial",
+      "evidence": "本地越权测试，端到端待验"
+    },
+    {
+      "id": "13",
+      "name": "会话过期",
+      "status": "partial",
+      "evidence": "本地会话已测，微信身份待验"
+    },
+    {
+      "id": "14",
+      "name": "域名白名单",
+      "status": "blocked",
+      "evidence": "域名HTTPS及平台配置待验"
+    },
+    {
+      "id": "15",
+      "name": "包体积",
+      "status": "blocked",
+      "evidence": "构建实测和当前平台限额待核"
+    },
+    {
+      "id": "16",
+      "name": "平台支付类目",
+      "status": "blocked",
+      "evidence": "法币支付规划，正式审核待验"
+    },
+    {
+      "id": "17",
+      "name": "经营资质",
+      "status": "blocked",
+      "evidence": "主体商品类目待确认"
+    },
+    {
+      "id": "18",
+      "name": "演示生产隔离",
+      "status": "blocked",
+      "evidence": "原型尚非生产"
+    },
+    {
+      "id": "19",
+      "name": "密钥",
+      "status": "blocked",
+      "evidence": "全历史扫描和生产密钥管理待验"
+    },
+    {
+      "id": "20",
+      "name": "mock隔离",
+      "status": "blocked",
+      "evidence": "正式构建数据待验"
+    },
+    {
+      "id": "21",
+      "name": "错误处理",
+      "status": "partial",
+      "evidence": "本地统一错误，真机断网待验"
+    },
+    {
+      "id": "22",
+      "name": "字段契约",
+      "status": "partial",
+      "evidence": "本地接口，真实联调待验"
+    },
+    {
+      "id": "23",
+      "name": "失败路径",
+      "status": "partial",
+      "evidence": "本地负例，真实端到端待验"
+    },
+    {
+      "id": "A01",
+      "name": "支付关单竞态",
+      "status": "blocked",
+      "evidence": "支付渠道终态确认后才释放，不确定转异常处理"
+    },
+    {
+      "id": "A02",
+      "name": "健康隐私隔离",
+      "status": "blocked",
+      "evidence": "独立授权权限删除审计待验"
+    },
+    {
+      "id": "A03",
+      "name": "知识审核与来源",
+      "status": "blocked",
+      "evidence": "专业内容审查待验"
+    },
+    {
+      "id": "A04",
+      "name": "数据库恢复",
+      "status": "blocked",
+      "evidence": "迁移备份恢复演练待验"
+    },
+    {
+      "id": "A05",
+      "name": "真机无障碍",
+      "status": "blocked",
+      "evidence": "微信编译字号弱网待验"
+    },
+    {
+      "id": "A06",
+      "name": "运营请求幂等",
+      "status": "partial",
+      "evidence": "库存调整和结算本地验证，调度重试待验"
+    }
+  ]
+}
