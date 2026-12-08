@@ -1,5 +1,5 @@
 const t=require('node:test'),a=require('node:assert/strict');const c=require('../miniprogram/core/catalog'),p=require('../miniprogram/core/providers');
-const context={verified:true,events:[{id:'event1'}]};const item={id:'1',eventId:'event1',channel:'term',status:'approved',source:'test only',reviewedBy:'fixture',version:'1'};const prefs=p.preferences({term:true});
+const context={verified:true,events:[{id:'event1',channel:'term'}]};const item={id:'1',eventId:'event1',channel:'term',status:'approved',source:'test only',reviewedBy:'fixture',version:'1'};const prefs=p.preferences({term:true});
 t('24 terms and 72 independent candidate slots',()=>{a.equal(c.terms.length,24);a.equal(c.hou.length,72);a.equal(new Set(c.hou.map(x=>x.id)).size,72);});
 t('five movements six qi four seasons twelve months',()=>{a.equal(c.movements.length,5);a.equal(c.qi.length,6);a.equal(c.seasons.length,4);a.equal(c.months.length,12);});
 t('eight channels default off',()=>{a.equal(c.channels.length,8);a.ok(Object.values(p.preferences()).every(x=>x===false));});

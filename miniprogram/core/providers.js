@@ -14,9 +14,9 @@ function createServices(overrides={}){
 function preferences(input){return Object.fromEntries(channels.map(c=>[c.id,!!(input&&input[c.id]===true)]));}
 function feed({context,items,prefs}){
  if(!context||context.verified!==true||!Array.isArray(context.events))return [];
- const events=new Set(context.events.map(e=>e.id));
+ if(!Array.isArray(items))return [];prefs=preferences(prefs);const events=new Set(context.events.filter(e=>e&&typeof e.id==='string'&&ids.has(e.channel)).map(e=>JSON.stringify([e.id,e.channel])));
  const seen=new Set();
- return items.filter(i=>i&&typeof i.id==='string'&&typeof i.eventId==='string'&&ids.has(i.channel)&&prefs[i.channel]===true&&events.has(i.eventId)&&i.status==='approved'&&typeof i.source==='string'&&i.source.trim()&&typeof i.reviewedBy==='string'&&i.reviewedBy.trim()&&typeof i.version==='string'&&i.version.trim()&&!seen.has(i.id)&&seen.add(i.id));
+ return items.filter(i=>i&&typeof i.id==='string'&&typeof i.eventId==='string'&&ids.has(i.channel)&&prefs[i.channel]===true&&events.has(JSON.stringify([i.eventId,i.channel]))&&i.withdrawn!==true&&i.superseded!==true&&i.status==='approved'&&typeof i.source==='string'&&i.source.trim()&&typeof i.reviewedBy==='string'&&i.reviewedBy.trim()&&typeof i.version==='string'&&i.version.trim()&&!seen.has(i.id)&&seen.add(i.id));
 }
 async function dispatch(){return {sent:false,reason:'prototype-no-external-delivery'};}
 module.exports={createServices,preferences,feed,dispatch};

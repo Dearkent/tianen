@@ -14,6 +14,10 @@ function createAdminServer(commerce,content){
  'content.draft':(t,p)=>content.draft(t,p),
  'content.review':(t,p)=>content.review(t,p),
  'content.publish':(t,p)=>content.publish(t,p),
+ 'content.revise':(t,p)=>content.revise(t,p),
+ 'content.withdraw':(t,p)=>content.withdraw(t,p),
+ 'content.history':(t,p)=>content.history(t,p),
+ 'content.preview':(t,p)=>content.preview(t,p),
  'content.list':(t,p)=>{if(!p||typeof p!=='object'||Array.isArray(p)||Object.keys(p).length)throw Object.assign(Error('BAD_INPUT'),{code:'BAD_INPUT'});return content.list(t);}
  });
  const allowed=new Set(['admin.catalog','admin.stock','admin.adjustStock','admin.summary','admin.orders',...Object.keys(routes)]);
