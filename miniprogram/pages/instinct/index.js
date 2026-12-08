@@ -1,0 +1,1 @@
+const {withUI}=require('../../core/page');const k=require('../../core/life-instinct');Page(withUI({data:{systems:k.getSystems(),layers:k.layers,selected:k.getSystem('self-repair'),source:k.sources.guo},select(e){const s=k.getSystem(e.currentTarget.dataset.id);if(s)this.setData({selected:s});}}));
