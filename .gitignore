@@ -5,3 +5,8 @@ node_modules/
 project.private.config.json
 miniprogram/assets/song/*.png
 *.log
+
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*

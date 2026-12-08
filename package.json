@@ -1,6 +1,6 @@
 {
-    "name":  "tianen-yidi-v04",
-    "version":  "0.4.0",
+    "name":  "tianen-yidi-v05",
+    "version":  "0.5.0",
     "private":  true,
     "scripts":  {
                     "test":  "node --test tests/*.test.cjs"
