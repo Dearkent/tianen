@@ -1,0 +1,5 @@
+const domains=Object.freeze({catalog:{methods:['listCategories','listProducts','getProduct']},commerce:{methods:['getCart','quote','createOrder','getOrder','requestRefund']},calendar:{methods:['resolve']},content:{methods:['get']},health:{methods:['listRecords','saveRecord','deleteRecord']},identity:{methods:['getSession','revoke']},push:{methods:['send']},motion:{methods:['resolve']},theme:{methods:['resolve']}});
+function validateAdapter(domain,adapter){const spec=domains[domain];if(!spec||!adapter||typeof adapter.version!=='string'||!adapter.version.trim()||spec.methods.some(m=>typeof adapter[m]!=='function'))throw Error('invalid '+domain+' adapter');return adapter;}
+function unavailable(){return {ok:false,code:'NOT_CONNECTED'};}
+function disabledAdapter(domain){if(!domains[domain])throw Error('unknown domain');return Object.freeze({version:'disabled-v1',...Object.fromEntries(domains[domain].methods.map(m=>[m,async()=>unavailable()]))});}
+module.exports={domains,validateAdapter,disabledAdapter};

@@ -1,0 +1,1 @@
+<view class="wrap {{uiClass}}"><view class="hero"><view class="title">健康空间</view><view class="muted">认识生活习惯 · 记录自己的成长</view></view><view class="card"><view class="heading">健康管理规划</view><view class="row" wx:for="{{modules}}" wx:key="*this"><text class="label">{{item}}</text><text class="muted">待开发</text></view><view class="muted">当前不采集任何健康数据，不提供诊断。</view></view></view>

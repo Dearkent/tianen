@@ -1,0 +1,26 @@
+{
+  "status": "local generated output; PNGs omitted from initial Git source sync",
+  "generator": "tools/render-ink-art.cjs",
+  "assets": [
+    {
+      "file": "miniprogram/assets/song/botanical.png",
+      "bytes": 273206,
+      "sha256": "e2f7ab03a5bdae43783ce985a27f54874fd3276444ca6a27e025eb5835628325"
+    },
+    {
+      "file": "miniprogram/assets/song/landscape.png",
+      "bytes": 439808,
+      "sha256": "0ecd07bfff2b763fa4239235fc2e15a27e35e762c2e79307e83ad888e6227a66"
+    },
+    {
+      "file": "miniprogram/assets/song/orchid.png",
+      "bytes": 268554,
+      "sha256": "2056245c8eac409bc50e8afd0a0c05bff1882b9246eb736de56a457eed7e9b22"
+    },
+    {
+      "file": "miniprogram/assets/song/tea.png",
+      "bytes": 278018,
+      "sha256": "6cc5d2bcab332ed406487e319a793fc5dd25bae9d55b4b35db73026fd132c78e"
+    }
+  ]
+}

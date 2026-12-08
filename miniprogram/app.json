@@ -1,0 +1,45 @@
+{
+    "pages":  [
+                  "pages/home/index",
+                  "pages/shop/index",
+                  "pages/seasons/index",
+                  "pages/health/index",
+                  "pages/profile/index",
+                  "pages/push/index",
+                  "pages/lab/index"
+              ],
+    "window":  {
+                   "navigationBarTitleText":  "天恩一滴",
+                   "navigationBarBackgroundColor":  "#F7F5EF",
+                   "navigationBarTextStyle":  "black",
+                   "backgroundColor":  "#F7F5EF"
+               },
+    "tabBar":  {
+                   "color":  "#52675d",
+                   "selectedColor":  "#246b58",
+                   "backgroundColor":  "#ffffff",
+                   "borderStyle":  "white",
+                   "list":  [
+                                {
+                                    "pagePath":  "pages/home/index",
+                                    "text":  "首页"
+                                },
+                                {
+                                    "pagePath":  "pages/shop/index",
+                                    "text":  "商城"
+                                },
+                                {
+                                    "pagePath":  "pages/seasons/index",
+                                    "text":  "四时"
+                                },
+                                {
+                                    "pagePath":  "pages/health/index",
+                                    "text":  "健康"
+                                },
+                                {
+                                    "pagePath":  "pages/profile/index",
+                                    "text":  "我的"
+                                }
+                            ]
+               }
+}

@@ -1,0 +1,1 @@
+const {resolveArtwork}=require('../../core/design');Component({properties:{title:String,kicker:String,description:String,artwork:String,showArt:{type:Boolean,value:true}},data:{art:null,failed:false},observers:{'artwork,showArt':function(key,show){this.setData({art:show?resolveArtwork(key):null,failed:false});}},methods:{onArtError(){this.setData({failed:true});}}});

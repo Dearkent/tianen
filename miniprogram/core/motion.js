@@ -1,0 +1,4 @@
+const recipes=Object.freeze([{id:'drop',name:'品牌水滴',className:'motion-drop'},{id:'mist',name:'山水云雾',className:'motion-mist'},{id:'orbit',name:'星轨流光',className:'motion-orbit'},{id:'ring',name:'节气转盘',className:'motion-ring'},{id:'card',name:'卡片入场',className:'motion-card'}]);
+const nativeProvider={version:'wxss-recipes-v1',resolve(id,reduced){const r=recipes.find(x=>x.id===id);return !r||reduced?'still':r.className;}};
+function createMotionProvider(provider=nativeProvider){if(!provider||typeof provider.version!=='string'||typeof provider.resolve!=='function')throw Error('invalid motion provider');return {version:provider.version,resolve:(id,reduced)=>reduced?'still':provider.resolve(id,false)};}
+module.exports={recipes,createMotionProvider};
