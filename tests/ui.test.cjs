@@ -1,0 +1,13 @@
+const t=require('node:test'),a=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');const theme=require('../miniprogram/core/theme'),motion=require('../miniprogram/core/motion');const root=path.join(__dirname,'../miniprogram');const app=require('../miniprogram/app.json');
+t('all five navigation tabs and seven routes exist',()=>{a.equal(app.tabBar.list.length,5);a.equal(app.pages.length,7);for(const p of app.pages){a.ok(fs.existsSync(path.join(root,p+'.js')));a.ok(fs.existsSync(path.join(root,p+'.wxml')));}for(const p of app.tabBar.list)a.ok(app.pages.includes(p.pagePath));});
+t('theme catalog has default plus four seasons',()=>a.equal(theme.themes.length,5));
+t('invalid settings safe default',()=>a.deepEqual(theme.normalize({theme:'bad',scale:999,reduced:'false'}),{theme:'jade',scale:100,reduced:true}));
+t('font range supported',()=>{for(const n of [100,115,130,150])a.equal(theme.normalize({scale:n}).scale,n);});
+t('storage round trip and migration',()=>{const m=new Map([['te-reduce-motion',false]]);const s={getStorageSync:k=>m.get(k),setStorageSync:(k,v)=>m.set(k,v)};a.equal(theme.settings(s).reduced,false);theme.save(s,{theme:'spring',scale:150,reduced:true});a.deepEqual(theme.settings(s),{theme:'spring',scale:150,reduced:true});});
+t('storage failure defaults safe',()=>a.equal(theme.settings({getStorageSync(){throw Error()}}).reduced,true));
+t('theme adapter replacement',()=>a.equal(theme.createThemeProvider({version:'test',resolve:()=>({id:'other'})}).resolve().id,'other'));
+t('motion five recipes and reduced motion gate',()=>{a.equal(motion.recipes.length,5);for(const r of motion.recipes){a.equal(motion.createMotionProvider().resolve(r.id,true),'still');a.notEqual(motion.createMotionProvider().resolve(r.id,false),'still');}});
+t('custom motion cannot override reduced motion',()=>{const p=motion.createMotionProvider({version:'test',resolve:()=> 'custom'});a.equal(p.resolve('x',true),'still');a.equal(p.resolve('x',false),'custom');});
+t('no real payment or external push APIs in page sources',()=>{for(const p of app.pages){const s=fs.readFileSync(path.join(root,p+'.js'),'utf8');a.doesNotMatch(s,/wx\.(requestPayment|requestSubscribeMessage|request)\s*\(/);}});
+t('page registration works in node mock',()=>{let count=0;global.Page=p=>{a.equal(typeof p.onShow,'function');count++;};try{for(const p of app.pages)require(path.join(root,p+'.js'));a.equal(count,7);}finally{delete global.Page;}});
+t('four season classes and font styles exist',()=>{const css=fs.readFileSync(path.join(root,'app.wxss'),'utf8');for(const s of ['spring','summer','autumn','winter'])a.ok(css.includes('theme-'+s));for(const s of [115,130,150])a.ok(css.includes('font-'+s));});

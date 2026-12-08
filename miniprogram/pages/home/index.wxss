@@ -1,1 +1,1 @@
-.hero{background:linear-gradient(145deg,#123b36,#286b5d);color:#f1ddb1;border-radius:32rpx;text-align:center;padding:48rpx 24rpx;margin-bottom:24rpx}.drop{width:92rpx;height:92rpx;transform:rotate(45deg);border-radius:0 62% 62% 62%;background:linear-gradient(135deg,#e6d3a3,#6eb99b);margin:16rpx auto 30rpx}.subtitle{font-size:28rpx;line-height:1.7;color:#e6efdf}.card button{margin-top:24rpx}
+swiper-item{box-sizing:border-box;padding:12rpx 6rpx 30rpx;overflow:auto}

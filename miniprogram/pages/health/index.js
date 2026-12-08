@@ -1,0 +1,1 @@
+const {withUI}=require('../../core/page');Page(withUI({data:{modules:['饮食','运动','睡眠','饮水','体重','健康笔记']}}));

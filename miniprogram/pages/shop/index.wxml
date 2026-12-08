@@ -1,0 +1,1 @@
+<view class="wrap {{uiClass}}"><view class="hero"><view class="title">东方好物</view><view class="muted">天恩一滴 · 健康生活商城</view></view><view class="card"><view class="heading">产品展示</view><view class="muted">暂无已上架商品。商品分类、购物车、订单、库存和支付将在商城阶段接入。</view></view></view>
