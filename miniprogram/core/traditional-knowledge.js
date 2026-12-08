@@ -1,0 +1,14 @@
+'use strict';
+const sources={hou:{title:'吴澄《月令七十二候集解》',url:'https://zh.wikisource.org/w/index.php?title=月令七十二候集解&oldid=1381187'},variants:{title:'《逸周书·时训解》（四库全书本）',url:'https://zh.wikisource.org/zh-hans/逸周书_(四库全书本)/卷06'},yunqi:{title:'《黄帝内经素问·天元纪大论》《五运行大论》',url:'https://www.shidianguji.com/book/SK1417/chapter/1l94h531xx8ui',secondary:'https://www.shidianguji.com/book/GJTS17/chapter/1lpfce9mbdlb7'}};
+const rows=[["立春","东风解冻","蛰虫始振","鱼陟负冰"],["雨水","獭祭鱼","候雁北","草木萌动"],["惊蛰","桃始华","仓庚鸣","鹰化为鸠"],["春分","元鸟至","雷乃发声","始电"],["清明","桐始华","田鼠化为鴽","虹始见"],["谷雨","萍始生","鸣鸠拂其羽","戴胜降于桑"],["立夏","蝼蝈鸣","蚯蚓出","王瓜生"],["小满","苦菜秀","靡草死","麦秋至"],["芒种","螳螂生","鵙始鸣","反舌无声"],["夏至","鹿角解","蜩始鸣","半夏生"],["小暑","温风至","蟋蟀居壁","鹰始击"],["大暑","腐草为萤","土润溽暑","大雨时行"],["立秋","凉风至","白露降","寒蝉鸣"],["处暑","鹰乃祭鸟","天地始肃","禾乃登"],["白露","鸿雁来","元鸟归","群鸟养羞"],["秋分","雷始收声","蛰虫坏户","水始涸"],["寒露","鸿雁来宾","雀入大水为蛤","菊有黄华"],["霜降","豺祭兽","草木黄落","蛰虫咸俯"],["立冬","水始冰","地始冻","雉入大水为蜃"],["小雪","虹藏不见","天气上升地气下降","闭塞而成冬"],["大雪","鹖鴠不鸣","虎始交","荔挺出"],["冬至","蚯蚓结","麋角解","水泉动"],["小寒","雁北乡","鹊始巢","雉雊"],["大寒","鸡乳","征鸟厉疾","水泽腹坚"]];
+const variants={"立春-3":"鱼上冰","雨水-2":"鸿雁来","春分-1":"玄鸟至","小满-3":"小暑至","小暑-3":"鹰乃学习","白露-2":"玄鸟归","秋分-2":"蛰虫培户","大雪-3":"荔挺生","冬至-2":"麈角解","小寒-1":"雁北向","大寒-1":"鸡始乳","大寒-2":"鸷鸟厉疾"};
+const hou=rows.flatMap(([term,...names],i)=>names.map((title,j)=>({id:'hou-'+(i*3+j+1),term,n:j+1,title,variant:variants[term+'-'+(j+1)]||null,source:sources.hou.title,sourceUrl:sources.hou.url,variantSource:variants[term+'-'+(j+1)]?sources.variants.title:null,status:'text-candidate',kind:'traditional',healthApproved:false})));
+function byTerm(term){return hou.filter(h=>h.term===term).map(h=>({...h}));}
+const stems='甲乙丙丁戊己庚辛壬癸',branches='子丑寅卯辰巳午未申酉戌亥';
+const movement=['土','金','水','木','火'];
+const qi=['少阴君火','太阴湿土','少阳相火','阳明燥金','太阳寒水','厥阴风木'];
+const mainQi=['厥阴风木','少阴君火','少阳相火','太阴湿土','阳明燥金','太阳寒水'];
+const guestCycle=['厥阴风木','少阴君火','太阴湿土','少阳相火','阳明燥金','太阳寒水'];
+function annualByGanzhi(stem,branch){if(typeof stem!=='string'||stem.length!==1||typeof branch!=='string'||branch.length!==1)return null;const s=stems.indexOf(stem),b=branches.indexOf(branch);if(s<0||b<0||s%2!==b%2)return null;const heaven=qi[b%6],earth=qi[(b+3)%6],idx=guestCycle.indexOf(heaven);return {ganzhi:stem+branch,movement:movement[s%5],sitian:heaven,zaiquan:earth,mainQi:[...mainQi],guestQi:Array.from({length:6},(_,i)=>guestCycle[(idx+i+4)%6]),source:sources.yunqi.title,sourceUrl:sources.yunqi.url,kind:'traditional',status:'rule-candidate',boundary:null,healthApproved:false};}
+function annualLabel(year){if(!Number.isInteger(year)||year<1900||year>2100)return null;const r=annualByGanzhi(stems[(year-4)%10],branches[(year-4)%12]);return {...r,year,scope:'explicit named year, not a date boundary'};}
+module.exports={sources,hou,byTerm,annualByGanzhi,annualLabel};
