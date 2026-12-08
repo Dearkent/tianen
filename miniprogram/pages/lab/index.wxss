@@ -1,0 +1,10 @@
+
+/* V0.14 isolated motion lab, no production tabBar changes */
+.liquid-demo{position:relative;display:flex;width:100%;min-height:104rpx;border-radius:52rpx;background:#e4ece5;overflow:hidden;box-sizing:border-box;padding:0;}
+.liquid-layer{position:absolute;left:0;top:8rpx;width:20%;height:88rpx;pointer-events:none;transition-property:transform;transition-timing-function:cubic-bezier(.22,.75,.23,1);}
+.liquid-layer::after{content:'';position:absolute;left:8%;right:8%;top:4rpx;bottom:4rpx;border-radius:48rpx;background:linear-gradient(145deg,#d8eee0,#75ac91);box-shadow:inset 0 2rpx 5rpx rgba(255,255,255,.8);}
+.liquid-tail{transition-duration:420ms;opacity:.48;}.liquid-body{transition-duration:320ms;opacity:.72;}.liquid-lead{transition-duration:240ms;opacity:.95;}
+.liquid-demo button{position:relative;z-index:2;flex:1;min-width:0;min-height:104rpx;margin:0;padding:8rpx 0;border:0;border-radius:0;background:transparent;color:#263c35;font-size:.88em;line-height:1.35;white-space:normal;word-break:break-all;display:flex;align-items:center;justify-content:center;flex-direction:column;}
+.liquid-demo button::after{border:0;}.liquid-demo button.liquid-active{font-weight:bold;color:#19392b;}.liquid-mark{font-size:.75em;min-height:1.2em;}.liquid-demo.still .liquid-layer{transition:none;}.liquid-demo.still .liquid-tail,.liquid-demo.still .liquid-body{display:none;}
+.light-surface{position:relative;min-height:240rpx;overflow:hidden;border-radius:20rpx;background:linear-gradient(150deg,#233d35,#557d66);color:#fff;padding:32rpx;box-sizing:border-box;}
+.light-halo{position:absolute;width:240rpx;height:240rpx;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(255,241,192,.65),rgba(230,247,216,.22) 35%,rgba(230,247,216,0) 72%);pointer-events:none;transition:left 65ms linear,top 65ms linear;}.light-copy{position:relative;z-index:1;pointer-events:none;line-height:1.6;}.light-copy .muted{color:#e2ece5;}
