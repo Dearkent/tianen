@@ -11,7 +11,14 @@
       "status": "prototype",
       "localPreviousTests": 13,
       "importType": "retrospective actual local source snapshot",
-      "checkoutVerification": "pending"
+      "checkoutVerification": {
+        "date": "2026-12-08",
+        "method": "download exact commit ZIP, regenerate V0.4 PNGs, SHA-256 compare all original local files, run Node tests",
+        "status": "pass",
+        "matchingOriginalFiles": 15,
+        "testsPassed": 13,
+        "testsFailed": 0
+      }
     },
     {
       "version": "0.2",
@@ -21,7 +28,14 @@
       "status": "prototype",
       "localPreviousTests": 25,
       "importType": "retrospective actual local source snapshot",
-      "checkoutVerification": "pending"
+      "checkoutVerification": {
+        "date": "2026-12-08",
+        "method": "download exact commit ZIP, regenerate V0.4 PNGs, SHA-256 compare all original local files, run Node tests",
+        "status": "pass",
+        "matchingOriginalFiles": 30,
+        "testsPassed": 25,
+        "testsFailed": 0
+      }
     },
     {
       "version": "0.3",
@@ -31,7 +45,14 @@
       "status": "prototype",
       "localPreviousTests": 29,
       "importType": "retrospective actual local source snapshot",
-      "checkoutVerification": "pending"
+      "checkoutVerification": {
+        "date": "2026-12-08",
+        "method": "download exact commit ZIP, regenerate V0.4 PNGs, SHA-256 compare all original local files, run Node tests",
+        "status": "pass",
+        "matchingOriginalFiles": 34,
+        "testsPassed": 29,
+        "testsFailed": 0
+      }
     },
     {
       "version": "0.4",
@@ -41,7 +62,14 @@
       "status": "prototype",
       "localPreviousTests": 34,
       "importType": "original GitHub import",
-      "checkoutVerification": "pending"
+      "checkoutVerification": {
+        "date": "2026-12-08",
+        "method": "download exact commit ZIP, regenerate V0.4 PNGs, SHA-256 compare all original local files, run Node tests",
+        "status": "pass",
+        "matchingOriginalFiles": 52,
+        "testsPassed": 34,
+        "testsFailed": 0
+      }
     }
   ]
 }
