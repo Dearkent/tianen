@@ -1,0 +1,12 @@
+{
+  "pages": [
+    "pages/home/index",
+    "pages/push/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "天恩一滴",
+    "navigationBarBackgroundColor": "#173D37",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f6f2e9"
+  }
+}

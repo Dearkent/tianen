@@ -1,0 +1,9 @@
+{
+  "appid": "touristappid",
+  "projectname": "TianenYidi-V01",
+  "miniprogramRoot": "miniprogram/",
+  "compileType": "miniprogram",
+  "setting": {
+    "urlCheck": true
+  }
+}

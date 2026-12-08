@@ -1,0 +1,1 @@
+Page({data:{motion:'still'},onShow(){try{this.setData({motion:wx.getStorageSync('te-reduce-motion')===false?'gentle':'still'});}catch(e){}},openPush(){wx.navigateTo({url:'/pages/push/index'});}});

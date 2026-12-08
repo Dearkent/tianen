@@ -1,0 +1,4 @@
+const terms='立春 雨水 惊蛰 春分 清明 谷雨 立夏 小满 芒种 夏至 小暑 大暑 立秋 处暑 白露 秋分 寒露 霜降 立冬 小雪 大雪 冬至 小寒 大寒'.split(' ');
+const channels=[['daily','每日健康提示'],['yunqi','五运六气'],['season','四季养生'],['month','十二月养生'],['term','二十四节气'],['hou','七十二候'],['festival','传统节日养生'],['plan','个人健康计划']].map(([id,label])=>({id,label}));
+const festivals='元旦 春节 元宵 龙抬头 清明 端午 七夕 中元 中秋 重阳 冬至 腊八 小年 除夕'.split(' ');
+module.exports={terms,channels,festivals,seasons:['春','夏','秋','冬'],months:Array.from({length:12},(_,i)=>i+1),hou:terms.flatMap((term,i)=>[1,2,3].map(n=>({id:'hou-'+(i*3+n),term,n,title:term+'第'+n+'候（名称待校勘）'}))),movements:['木','火','土','金','水'],qi:['厥阴风木','少阴君火','少阳相火','太阴湿土','阳明燥金','太阳寒水']};
