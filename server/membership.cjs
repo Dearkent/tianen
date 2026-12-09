@@ -1,0 +1,17 @@
+'use strict';
+const DAY=86400000,ZONE=8*3600000;
+const fail=code=>{throw Object.assign(Error(code),{code});};
+function exact(x,keys){if(!x||typeof x!=='object'||Array.isArray(x)||Object.keys(x).length!==keys.length||keys.some(k=>!Object.hasOwn(x,k)))fail('BAD_INPUT');}
+function civilDay(ms){if(!Number.isSafeInteger(ms)||ms<0||ms>Date.UTC(2100,0,1)-ZONE)fail('CLOCK_INVALID');return new Date(ms+ZONE).toISOString().slice(0,10);}
+function previous(day){return new Date(Date.parse(day+'T00:00:00Z')-DAY).toISOString().slice(0,10);}
+function normalizeNickname(x){if(typeof x!=='string')fail('BAD_INPUT');const s=x.normalize('NFC').trim();if(!s||[...s].length>24||/[\p{C}<>&]/u.test(s))fail('BAD_INPUT');return s;}
+function createMembership({get,all,run,tx,auth,audit,clock}){
+ const customer=t=>auth(t,['customer']);
+ function stats(owner,day){const n=get('SELECT coalesce(sum(points),0) AS balance,count(*) AS count,max(day) AS last_day FROM member_points WHERE owner_id=?',owner);let streak=0,cursor=n.last_day;if(cursor===day||cursor===previous(day)){const rows=all('SELECT day FROM member_points WHERE owner_id=? ORDER BY day DESC',owner);for(const r of rows){if(r.day!==cursor)break;streak++;cursor=previous(cursor);}}return {points:n.balance,totalCheckins:n.count,lastCheckin:n.last_day,streak,checkedInToday:n.last_day===day,day,zone:'Asia/Shanghai',tier:'普通会员',purchasePointsEnabled:false,redemptionEnabled:false};}
+ function profile(token){return tx(()=>{const owner=customer(token),day=civilDay(clock());const p=get('SELECT nickname,updated_at FROM member_profiles WHERE owner_id=?',owner);return {nickname:p?p.nickname:'天恩友人',updatedAt:p?p.updated_at:null,...stats(owner,day)};});}
+ function updateProfile(token,input){exact(input,['nickname']);const nickname=normalizeNickname(input.nickname);return tx(()=>{const owner=customer(token),now=clock();civilDay(now);run('INSERT INTO member_profiles VALUES(?,?,?) ON CONFLICT(owner_id) DO UPDATE SET nickname=excluded.nickname,updated_at=excluded.updated_at',owner,nickname,now);audit(owner,'MEMBER_PROFILE_UPDATE',owner);return {nickname,updatedAt:now};});}
+ function checkin(token){return tx(()=>{const owner=customer(token),now=clock(),day=civilDay(now);const last=get('SELECT max(day) AS day FROM member_points WHERE owner_id=?',owner).day;if(last&&last>day)fail('CLOCK_REGRESSION');const r=run("INSERT INTO member_points(owner_id,kind,day,points,created_at) VALUES(?,'CHECKIN',?,10,?) ON CONFLICT(owner_id,kind,day) DO NOTHING",owner,day,now);if(r.changes===1)audit(owner,'MEMBER_CHECKIN',day);return {awarded:r.changes===1?10:0,...stats(owner,day)};});}
+ function ledger(token,input){exact(input,['before','limit']);if((input.before!==null&&(!Number.isSafeInteger(input.before)||input.before<1))||!Number.isInteger(input.limit)||input.limit<1||input.limit>100)fail('BAD_INPUT');return tx(()=>{const owner=customer(token);const rows=input.before===null?all('SELECT seq,kind,day,points,created_at FROM member_points WHERE owner_id=? ORDER BY seq DESC LIMIT ?',owner,input.limit+1):all('SELECT seq,kind,day,points,created_at FROM member_points WHERE owner_id=? AND seq<? ORDER BY seq DESC LIMIT ?',owner,input.before,input.limit+1);const hasMore=rows.length>input.limit,items=rows.slice(0,input.limit);return {items,nextBefore:hasMore?items[items.length-1].seq:null};});}
+ return Object.freeze({memberProfile:profile,updateMemberProfile:updateProfile,checkin,pointsLedger:ledger});
+}
+module.exports={createMembership,civilDay,normalizeNickname};
