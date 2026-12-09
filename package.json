@@ -1,8 +1,9 @@
 {
-  "name": "tianen-yidi-v028-store",
-  "version": "0.28.0",
+  "name": "tianen-yidi-v0281-quality",
+  "version": "0.28.1",
   "private": true,
   "scripts": {
-    "test": "node --test tests/*.test.cjs"
+    "test": "node --test tests/*.test.cjs",
+    "verify:lab": "node tools/verify-lab.cjs"
   }
 }

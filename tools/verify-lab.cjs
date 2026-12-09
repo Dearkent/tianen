@@ -1,0 +1,5 @@
+'use strict';
+// Single local acceptance command. Never invokes deployment, payment, or install scripts.
+const fs=require('node:fs'),path=require('node:path'),{spawnSync}=require('node:child_process');
+const root=path.join(__dirname,'..'),run=(args,expected=0)=>{const r=spawnSync(process.execPath,args,{cwd:root,stdio:'inherit'});if(r.error||r.signal||r.status!==expected)throw Error('FAILED '+args.join(' ')+' exit='+r.status);};
+try{run(['--test','tests/quality-smoke.test.cjs']);const files=fs.readdirSync(path.join(root,'tests')).filter(x=>x.endsWith('.test.cjs')).sort().map(x=>'tests/'+x);if(!files.includes('tests/quality-smoke.test.cjs'))throw Error('MISSING_SMOKE');run(['--test',...files]);run(['tools/check-release.cjs']);run(['tools/check-release.cjs','--release'],1);console.log('LAB_ACCEPTANCE_PASS (prototype only; production blocked)');}catch(e){console.error(e.message);process.exitCode=1;}
