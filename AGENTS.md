@@ -16,3 +16,6 @@
 
 ## 数据自主权
 先读 docs/user-data-sovereignty-v1.md。用户数据可携带、可撤权、可删除；本机原型未加密仅测试。真实健康数据默认不采集、不进商城、广告、AI训练或链上。设备及同步单独授权，真实身份、加密、删除与备份恢复需独立验收。
+
+## 强制质量门禁
+每次开发先读 docs/quality-gates-v1.md 和 docs/release-gates-v1.json；执行 npm run verify:lab，报告冒烟、全量及发布阻断。实际H5/微信、支付平台沙箱另行验收；不以mock代替真实联调。
