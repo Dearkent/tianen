@@ -1,0 +1,5 @@
+const t=require('node:test'),a=require('node:assert/strict');const th=require('../miniprogram/core/theme'),c=require('../miniprogram/core/contracts');
+t('Song default and five alternate themes',()=>{a.equal(th.normalize().theme,'song');a.equal(th.themes.length,6);for(const id of ['jade','spring','summer','autumn','winter'])a.equal(th.normalize({theme:id}).theme,id);});
+t('v2 preference migration keeps accessibility and uses new main theme',()=>{const m=new Map([['te-ui-v2',{theme:'winter',scale:150,reduced:false}]]);const s={getStorageSync:k=>m.get(k),setStorageSync:(k,v)=>m.set(k,v)};a.deepEqual(th.settings(s),{theme:'song',scale:150,reduced:false});th.save(s,{theme:'winter',scale:150,reduced:false});a.equal(th.settings(s).theme,'winter');});
+t('nine domain interface contracts and fail closed adapters',async()=>{a.equal(Object.keys(c.domains).length,9);for(const k of Object.keys(c.domains)){const p=c.validateAdapter(k,c.disabledAdapter(k));for(const m of c.domains[k].methods)a.deepEqual(await p[m](),{ok:false,code:'NOT_CONNECTED'});}});
+t('incomplete adapters rejected',()=>a.throws(()=>c.validateAdapter('commerce',{version:'x',createOrder(){}})));

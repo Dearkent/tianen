@@ -1,0 +1,6 @@
+const t=require('node:test'),a=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');const root=path.join(__dirname,'../miniprogram'),d=require('../miniprogram/core/design');
+t('four independent artwork slots',()=>{a.equal(Object.keys(d.artworks).length,4);a.equal(d.resolveArtwork('invalid'),null);});
+t('all local PNG artwork files have signature',()=>{for(const k of Object.keys(d.artworks)){const p=path.join(root,d.resolveArtwork(k).src.slice(1));const b=fs.readFileSync(p);a.equal(b.subarray(0,8).toString('hex'),'89504e470d0a1a0a');a.ok(b.length>1000);}});
+t('four pages use reusable heading component',()=>{for(const p of ['home','seasons','shop','profile']){const base=path.join(root,'pages',p,'index');a.equal(JSON.parse(fs.readFileSync(base+'.json','utf8')).usingComponents['editorial-heading'],'/components/editorial-heading/index');a.match(fs.readFileSync(base+'.wxml','utf8'),/<editorial-heading/);}});
+t('component has fallback and visible title',()=>{const w=fs.readFileSync(path.join(root,'components/editorial-heading/index.wxml'),'utf8');a.match(w,/art&&!failed/);a.match(w,/\{\{title\}\}/);a.match(w,/binderror="onArtError"/);});
+t('tap token at least 48 px',()=>a.ok(d.tokens.minTapPx>=48));

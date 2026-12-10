@@ -1,0 +1,15 @@
+const t=require('node:test'),a=require('node:assert/strict');const c=require('../miniprogram/core/catalog'),p=require('../miniprogram/core/providers');
+const context={verified:true,events:[{id:'event1'}]};const item={id:'1',eventId:'event1',channel:'term',status:'approved',source:'test only',reviewedBy:'fixture',version:'1'};const prefs=p.preferences({term:true});
+t('24 terms and 72 independent candidate slots',()=>{a.equal(c.terms.length,24);a.equal(c.hou.length,72);a.equal(new Set(c.hou.map(x=>x.id)).size,72);});
+t('five movements six qi four seasons twelve months',()=>{a.equal(c.movements.length,5);a.equal(c.qi.length,6);a.equal(c.seasons.length,4);a.equal(c.months.length,12);});
+t('eight channels default off',()=>{a.equal(c.channels.length,8);a.ok(Object.values(p.preferences()).every(x=>x===false));});
+t('strict preference boolean',()=>a.equal(p.preferences({term:'true'}).term,false));
+t('unverified calendar fails closed',()=>a.deepEqual(p.feed({context:{...context,verified:false},items:[item],prefs}),[]));
+t('draft and missing source excluded',()=>a.deepEqual(p.feed({context,items:[{...item,status:'draft'},{...item,source:''}],prefs}),[]));
+t('wrong event and unsubscribed excluded',()=>a.deepEqual(p.feed({context,items:[{...item,eventId:'other'},{...item,channel:'daily'}],prefs}),[]));
+t('approved matching item deduplicated',()=>a.deepEqual(p.feed({context,items:[item,item],prefs}),[item]));
+t('external send hard disabled',async()=>a.equal((await p.dispatch({authorized:true})).sent,false));
+t('replace motion provider',()=>a.equal(p.createServices({motion:{version:'test',resolve:()=> 'custom'}}).motion.resolve(false),'custom'));
+t('bad adapter rejected',()=>a.throws(()=>p.createServices({calendar:{version:'x'}})));
+t('reduced motion static',()=>a.equal(p.createServices().motion.resolve(true),'still'));
+t('default calendar and content honest empty',()=>{const s=p.createServices();a.equal(s.calendar.resolve({date:'2026-12-08',zone:'Asia/Shanghai'}).verified,false);a.deepEqual(s.content.get(),[]);});

@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "repository": "Dearkent/tianen",
+  "policy": "Commit SHA is canonical. Checkpoint branches are movable technically but must not be moved by project policy. Tags pending supported write capability. No production release.",
+  "versions": [
+    {
+      "version": "0.1",
+      "commit": "666f7fbda586a40ce7793e0a26e09dcd392b2a18",
+      "tree": "ae507f71d4a9c3704d72cc2255ff26aef65811c3",
+      "ref": "checkpoint/v0.1",
+      "status": "prototype",
+      "localPreviousTests": 13,
+      "importType": "retrospective actual local source snapshot",
+      "checkoutVerification": {
+        "date": "2026-12-08",
+        "method": "download exact commit ZIP, regenerate V0.4 PNGs, SHA-256 compare all original local files, run Node tests",
+        "status": "pass",
+        "matchingOriginalFiles": 15,
+        "testsPassed": 13,
+        "testsFailed": 0
+      }
+    },
+    {
+      "version": "0.2",
+      "commit": "9c660752e76887bf078b1c5f3a00d50b6c3ffeea",
+      "tree": "f841975d8d44ba2eaaa1d12691692009c821215f",
+      "ref": "checkpoint/v0.2",
+      "status": "prototype",
+      "localPreviousTests": 25,
+      "importType": "retrospective actual local source snapshot",
+      "checkoutVerification": {
+        "date": "2026-12-08",
+        "method": "download exact commit ZIP, regenerate V0.4 PNGs, SHA-256 compare all original local files, run Node tests",
+        "status": "pass",
+        "matchingOriginalFiles": 30,
+        "testsPassed": 25,
+        "testsFailed": 0
+      }
+    },
+    {
+      "version": "0.3",
+      "commit": "183fea39bb36060bd38d7e37cd75cd4a13cc25a5",
+      "tree": "e509475b681468a57575ea70d268c6e4b6a591f2",
+      "ref": "checkpoint/v0.3",
+      "status": "prototype",
+      "localPreviousTests": 29,
+      "importType": "retrospective actual local source snapshot",
+      "checkoutVerification": {
+        "date": "2026-12-08",
+        "method": "download exact commit ZIP, regenerate V0.4 PNGs, SHA-256 compare all original local files, run Node tests",
+        "status": "pass",
+        "matchingOriginalFiles": 34,
+        "testsPassed": 29,
+        "testsFailed": 0
+      }
+    },
+    {
+      "version": "0.4",
+      "commit": "ea8c173e9ed3136fbc2f8d6ddbe9c76c2db99c1f",
+      "tree": "579823c93c478fadab86a49f924c05a9d14f04d7",
+      "ref": "checkpoint/v0.4-candidate",
+      "status": "prototype",
+      "localPreviousTests": 34,
+      "importType": "original GitHub import",
+      "checkoutVerification": {
+        "date": "2026-12-08",
+        "method": "download exact commit ZIP, regenerate V0.4 PNGs, SHA-256 compare all original local files, run Node tests",
+        "status": "pass",
+        "matchingOriginalFiles": 52,
+        "testsPassed": 34,
+        "testsFailed": 0
+      }
+    }
+  ]
+}

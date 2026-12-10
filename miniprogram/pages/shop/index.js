@@ -1,0 +1,1 @@
+const {withUI}=require('../../core/page');Page(withUI({}));

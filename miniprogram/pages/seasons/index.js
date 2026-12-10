@@ -1,0 +1,1 @@
+const {withUI}=require('../../core/page');const c=require('../../core/catalog');Page(withUI({data:{terms:c.terms,festivals:c.festivals,groups:['五运六气','四季','十二月','二十四节气','七十二候','传统节日']},openPush(){wx.navigateTo({url:'/pages/push/index'});}}));
