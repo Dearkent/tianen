@@ -1,0 +1,549 @@
+{
+  "dataset": "BodyParts3D 4.0 ISA",
+  "mirror": "https://github.com/jixiangying/anatomy",
+  "commit": "be67a977abe25a36f59793fda86a506618fd4d27",
+  "origin": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html",
+  "notice": "https://dbarchive.biosciencedbc.jp/update_histories/180",
+  "license": "CC BY-SA 2.1 Japan (retained mirror asset terms)",
+  "licenseURL": "https://creativecommons.org/licenses/by-sa/2.1/jp/",
+  "attribution": "BodyParts3D, (c) The Database Center for Life Science licensed under CC Attribution-Share Alike 2.1 Japan",
+  "frame": "BP3D-4.0-ISA-native",
+  "mapping": "x,y,z -> x,z,-y; common rotation, translation and scale only; anatomical front orientation pending verification",
+  "registrationStatus": "not-registered-to-guanxue",
+  "assets": [
+    {
+      "id": "FJ2561",
+      "representation": "BP8804",
+      "fma": "FMA7196",
+      "name": "脾",
+      "en": "spleen",
+      "sha": "73d05baa47ad3587300126f40fc58f85ea21107d",
+      "file": "FJ2561.obj",
+      "frame": "BP3D-4.0-ISA-native",
+      "status": "research-candidate",
+      "group": "digestive",
+      "extent": "organ",
+      "vertices": 689,
+      "triangles": 1330,
+      "bounds": [
+        [
+          55.6341,
+          -141.262,
+          1051.61
+        ],
+        [
+          113.868,
+          -46.1961,
+          1121.84
+        ]
+      ]
+    },
+    {
+      "id": "FJ2564",
+      "representation": "BP7926",
+      "fma": "FMA7148",
+      "name": "胃",
+      "en": "stomach",
+      "sha": "8d8f97cb7c100e11c5acac1ad32360f8b01f5886",
+      "file": "FJ2564.obj",
+      "frame": "BP3D-4.0-ISA-native",
+      "status": "research-candidate",
+      "group": "digestive",
+      "extent": "organ",
+      "vertices": 914,
+      "triangles": 1810,
+      "bounds": [
+        [
+          -28.9516,
+          -194.37,
+          1039.88
+        ],
+        [
+          105.524,
+          -81.4799,
+          1156.89
+        ]
+      ]
+    },
+    {
+      "id": "FJ2817",
+      "representation": "BP9029",
+      "fma": "FMA7202",
+      "name": "胆囊",
+      "en": "gallbladder",
+      "sha": "119b531cb4e7c55ed9c798a7c880bf8c5045395f",
+      "file": "FJ2817.obj",
+      "frame": "BP3D-4.0-ISA-native",
+      "status": "research-candidate",
+      "group": "digestive",
+      "extent": "organ",
+      "vertices": 1202,
+      "triangles": 2396,
+      "bounds": [
+        [
+          -63.2817,
+          -178.56,
+          1051.07
+        ],
+        [
+          -26.8404,
+          -130.151,
+          1091.48
+        ]
+      ]
+    },
+    {
+      "id": "FJ3145",
+      "representation": "BP9289",
+      "fma": "FMA7205",
+      "name": "左肾",
+      "en": "left kidney",
+      "sha": "b39ce8017821ad2100018021aeddd47e87825b4b",
+      "file": "FJ3145.obj",
+      "frame": "BP3D-4.0-ISA-native",
+      "status": "research-candidate",
+      "group": "urinary",
+      "extent": "organ",
+      "vertices": 1497,
+      "triangles": 2982,
+      "bounds": [
+        [
+          32.8399,
+          -100.185,
+          984.494
+        ],
+        [
+          90.383,
+          -59.5914,
+          1090.44
+        ]
+      ]
+    },
+    {
+      "id": "FJ3147",
+      "representation": "BP8907",
+      "fma": "FMA7204",
+      "name": "右肾",
+      "en": "right kidney",
+      "sha": "44d9a7aa9fe30e55cd8cfbb1631d19eae82978f4",
+      "file": "FJ3147.obj",
+      "frame": "BP3D-4.0-ISA-native",
+      "status": "research-candidate",
+      "group": "urinary",
+      "extent": "organ",
+      "vertices": 1163,
+      "triangles": 2310,
+      "bounds": [
+        [
+          -87.5754,
+          -111.855,
+          966.812
+        ],
+        [
+          -30.4276,
+          -64.7001,
+          1071.24
+        ]
+      ]
+    },
+    {
+      "id": "FJ3149",
+      "representation": "BP8497",
+      "fma": "FMA15900",
+      "name": "膀胱",
+      "en": "urinary bladder",
+      "sha": "88d4b4f0f9f450d5b5bb194dbcc69ac668da5389",
+      "file": "FJ3149.obj",
+      "frame": "BP3D-4.0-ISA-native",
+      "status": "research-candidate",
+      "group": "urinary",
+      "extent": "organ",
+      "vertices": 127,
+      "triangles": 226,
+      "bounds": [
+        [
+          -34.1466,
+          -128.24,
+          789.732
+        ],
+        [
+          32.6238,
+          -56.5253,
+          829.989
+        ]
+      ]
+    },
+    {
+      "id": "FJ2573",
+      "representation": "BP8646",
+      "fma": "FMA7206",
+      "name": "十二指肠",
+      "en": "duodenum",
+      "group": "digestive",
+      "extent": "part",
+      "sha": "ee3f2556af79b5395ac964553fcf9334d598818b",
+      "vertices": 977,
+      "triangles": 1860,
+      "bounds": [
+        [
+          -65.6243,
+          -156.924,
+          985.609
+        ],
+        [
+          32.3295,
+          -103.893,
+          1077.11
+        ]
+      ],
+      "file": "FJ2573.obj",
+      "frame": "BP3D-4.0-ISA-native",
+      "status": "research-candidate"
+    },
+    {
+      "id": "FJ2566",
+      "representation": "BP9195",
+      "fma": "FMA14545",
+      "name": "升结肠",
+      "en": "ascending colon",
+      "group": "digestive",
+      "extent": "part",
+      "sha": "4e70dde11a0ea7c2bc73bfe99d8346bcbc9aad73",
+      "vertices": 1812,
+      "triangles": 3310,
+      "bounds": [
+        [
+          -126.783,
+          -145.57,
+          868.352
+        ],
+        [
+          -63.8983,
+          -90.7304,
+          1054.01
+        ]
+      ],
+      "file": "FJ2566.obj",
+      "frame": "BP3D-4.0-ISA-native",
+      "status": "research-candidate"
+    },
+    {
+      "id": "FJ2572",
+      "representation": "BP8403",
+      "fma": "FMA14546",
+      "name": "横结肠",
+      "en": "transverse colon",
+      "group": "digestive",
+      "extent": "part",
+      "sha": "0881b001680787b8064c3e61ea37d8a6859f43bf",
+      "vertices": 1923,
+      "triangles": 3472,
+      "bounds": [
+        [
+          -88.7506,
+          -196.931,
+          993.442
+        ],
+        [
+          96.6096,
+          -106.834,
+          1064.73
+        ]
+      ],
+      "file": "FJ2572.obj",
+      "frame": "BP3D-4.0-ISA-native",
+      "status": "research-candidate"
+    },
+    {
+      "id": "FJ2567",
+      "representation": "BP8743",
+      "fma": "FMA14547",
+      "name": "降结肠",
+      "en": "descending colon",
+      "group": "digestive",
+      "extent": "part",
+      "sha": "cce3853071eccdfd1d504728e008bbc02c6e9f1a",
+      "vertices": 3039,
+      "triangles": 5588,
+      "bounds": [
+        [
+          -17.9165,
+          -141.825,
+          822.321
+        ],
+        [
+          117.482,
+          -50.2812,
+          1061.31
+        ]
+      ],
+      "file": "FJ2567.obj",
+      "frame": "BP3D-4.0-ISA-native",
+      "status": "research-candidate"
+    },
+    {
+      "id": "FJ2571",
+      "representation": "BP9212",
+      "fma": "FMA14544",
+      "name": "直肠",
+      "en": "rectum",
+      "group": "digestive",
+      "extent": "part",
+      "sha": "0f760c30ed38cd2c64070b5d47f6dcb6bea7b278",
+      "vertices": 1121,
+      "triangles": 2118,
+      "bounds": [
+        [
+          -26.2148,
+          -73.5788,
+          757.327
+        ],
+        [
+          35.4317,
+          -11.2808,
+          873.917
+        ]
+      ],
+      "file": "FJ2571.obj",
+      "frame": "BP3D-4.0-ISA-native",
+      "status": "research-candidate"
+    },
+    {
+      "id": "FJ2816",
+      "representation": "BP8727",
+      "fma": "FMA13365",
+      "name": "肝尾状叶",
+      "en": "caudate lobe of liver",
+      "group": "digestive",
+      "extent": "part",
+      "sha": "19fd5139a89191e4bf4bac6ef2319c8fdef0339a",
+      "vertices": 2526,
+      "triangles": 5020,
+      "bounds": [
+        [
+          -33.827,
+          -140.356,
+          1093.74
+        ],
+        [
+          11.2576,
+          -104.528,
+          1168.55
+        ]
+      ],
+      "file": "FJ2816.obj",
+      "frame": "BP3D-4.0-ISA-native",
+      "status": "research-candidate"
+    },
+    {
+      "id": "FJ3152",
+      "representation": "BP8768",
+      "fma": "FMA16586",
+      "name": "右髋骨",
+      "en": "right hip bone",
+      "group": "skeletal",
+      "extent": "bone",
+      "sha": "008f1ceb8a9858be2a30040525bbe318648bbdad",
+      "vertices": 1282,
+      "triangles": 2374,
+      "bounds": [
+        [
+          -144.872,
+          -139.019,
+          752.153
+        ],
+        [
+          -2.7903,
+          -1.11878,
+          957.869
+        ]
+      ],
+      "file": "FJ3152.obj",
+      "frame": "BP3D-4.0-ISA-native",
+      "status": "research-candidate"
+    },
+    {
+      "id": "FJ3288",
+      "representation": "BP8950",
+      "fma": "FMA16587",
+      "name": "左髋骨",
+      "en": "left hip bone",
+      "group": "skeletal",
+      "extent": "bone",
+      "sha": "1a4ebc8b9ac90560db7d7eaaddfc809798336fa2",
+      "vertices": 1257,
+      "triangles": 2332,
+      "bounds": [
+        [
+          2.75031,
+          -139.095,
+          751.951
+        ],
+        [
+          144.754,
+          -1.31494,
+          958.09
+        ]
+      ],
+      "file": "FJ3288.obj",
+      "frame": "BP3D-4.0-ISA-native",
+      "status": "research-candidate"
+    },
+    {
+      "id": "FJ3157",
+      "representation": "BP8948",
+      "fma": "FMA13072",
+      "name": "第一腰椎",
+      "en": "first lumbar vertebra",
+      "group": "skeletal",
+      "extent": "bone",
+      "sha": "7d63e3c508738deb4091d8c7660c83384fe681db",
+      "vertices": 1682,
+      "triangles": 2972,
+      "bounds": [
+        [
+          -35.7798,
+          -109.48,
+          1015.2
+        ],
+        [
+          34.4614,
+          -29.2224,
+          1071.98
+        ]
+      ],
+      "file": "FJ3157.obj",
+      "frame": "BP3D-4.0-ISA-native",
+      "status": "research-candidate"
+    },
+    {
+      "id": "FJ3178",
+      "representation": "BP8989",
+      "fma": "FMA7487",
+      "name": "胸骨体",
+      "en": "body of sternum",
+      "group": "skeletal",
+      "extent": "part",
+      "sha": "2f15ef358844fc4e8bdebb4ec70d94f82a178d3b",
+      "vertices": 3691,
+      "triangles": 4646,
+      "bounds": [
+        [
+          -23.6149,
+          -213.832,
+          1179.65
+        ],
+        [
+          23.9556,
+          -165.166,
+          1289.64
+        ]
+      ],
+      "file": "FJ3178.obj",
+      "frame": "BP3D-4.0-ISA-native",
+      "status": "research-candidate"
+    },
+    {
+      "id": "FJ3290",
+      "representation": "BP8562",
+      "fma": "FMA7486",
+      "name": "胸骨柄",
+      "en": "manubrium",
+      "group": "skeletal",
+      "extent": "part",
+      "sha": "72a48aecad46949ced10102b964ccd5afec4f570",
+      "vertices": 1446,
+      "triangles": 2546,
+      "bounds": [
+        [
+          -27.4497,
+          -178.588,
+          1280.27
+        ],
+        [
+          27.4497,
+          -130.801,
+          1325.25
+        ]
+      ],
+      "file": "FJ3290.obj",
+      "frame": "BP3D-4.0-ISA-native",
+      "status": "research-candidate"
+    },
+    {
+      "id": "FJ3393",
+      "representation": "BP9174",
+      "fma": "FMA16202",
+      "name": "骶骨",
+      "en": "sacrum",
+      "group": "skeletal",
+      "extent": "bone",
+      "sha": "838db1935c90a56a551dd4bc3aeb6b4f602392c4",
+      "vertices": 5293,
+      "triangles": 9922,
+      "bounds": [
+        [
+          -59.5912,
+          -81.3964,
+          782.837
+        ],
+        [
+          58.2029,
+          7.25375,
+          927.2
+        ]
+      ],
+      "file": "FJ3393.obj",
+      "frame": "BP3D-4.0-ISA-native",
+      "status": "research-candidate"
+    }
+  ],
+  "revision": "rc4",
+  "displayFrame": {
+    "id": "BP3D-RC4-fixed",
+    "center": [
+      -0.05900000000001171,
+      -103.289125,
+      1038.6005
+    ],
+    "scale": 0.013954324008937745,
+    "bounds": [
+      [
+        -144.872,
+        -213.832,
+        751.951
+      ],
+      [
+        144.754,
+        7.25375,
+        1325.25
+      ]
+    ]
+  },
+  "optionalSkin": {
+    "id": "FJ2810",
+    "representation": "BP9115",
+    "fma": "FMA7163",
+    "name": "同源皮肤",
+    "en": "skin",
+    "group": "skin",
+    "extent": "surface",
+    "sha": "c5db6373172fcc52919edab0fd3b0e563075651b",
+    "bytes": 14465502,
+    "file": "FJ2810.obj",
+    "frame": "BP3D-4.0-ISA-native",
+    "status": "not-bundled-local-import-only"
+  },
+  "coverage": {
+    "completeAnatomy": false,
+    "heart": "not-imported",
+    "lungs": "not-imported",
+    "liver": "caudate-lobe-only",
+    "smallIntestine": "duodenum-only",
+    "largeIntestine": "three-colon-segments-and-rectum-only",
+    "pericardium": "not-imported",
+    "skeleton": "six-reference-meshes-only",
+    "sanJiao": "traditional-concept-no-single-organ-mapping",
+    "meridianGeometry": "not-approved"
+  }
+}
