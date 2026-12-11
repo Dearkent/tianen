@@ -1,0 +1,18 @@
+'use strict';
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const {quoteShipping}=require('../server/shipping-quote.cjs');
+const catalog={s1:{priceCents:3000,stock:3},s2:{priceCents:2000,stock:2}};
+const policy={A:{feeCents:800,freeFromCents:5000,revision:2},B:{feeCents:1200,freeFromCents:10000,revision:1}};
+const q=(lines,zone='A',extra={})=>quoteShipping({lines,catalog,policy,zone,...extra});
+test('under threshold adds zone-specific shipping',()=>{const a=q([{skuId:'s1',qty:1}]);assert.equal(a.subtotalCents,3000);assert.equal(a.shippingCents,800);assert.equal(a.payableCents,3800);assert.equal(a.realPaymentEnabled,false);});
+test('exact free-shipping threshold',()=>{const a=q([{skuId:'s1',qty:1},{skuId:'s2',qty:1}]);assert.equal(a.shippingCents,0);assert.equal(a.payableCents,5000);});
+test('different zone uses its own policy',()=>{assert.equal(q([{skuId:'s1',qty:1}],'B').payableCents,4200);});
+test('no zone match fails closed',()=>assert.throws(()=>q([{skuId:'s1',qty:1}],'X'),{code:'BAD_QUOTE_INPUT'}));
+test('not enough stock fails',()=>assert.throws(()=>q([{skuId:'s1',qty:4}]),{code:'OUT_OF_STOCK'}));
+test('duplicate sku fails',()=>assert.throws(()=>q([{skuId:'s1',qty:1},{skuId:'s1',qty:1}]),{code:'BAD_LINES'}));
+test('zero or fractional quantity fails',()=>{for(const n of [0,1.5,-1])assert.throws(()=>q([{skuId:'s1',qty:n}]),{code:'BAD_LINES'});});
+test('missing sku fails',()=>assert.throws(()=>q([{skuId:'absent',qty:1}]),{code:'SKU_UNAVAILABLE'}));
+test('policy validation fails',()=>assert.throws(()=>q([{skuId:'s1',qty:1}],'A',{policy:{A:{feeCents:-10,freeFromCents:0,revision:2}}}),{code:'BAD_SHIPPING_POLICY'}));
+test('overlarge price multiplication fails',()=>assert.throws(()=>q([{skuId:'s1',qty:99}],'A',{catalog:{s1:{priceCents:99999999,stock:99}}}),{code:'AMOUNT_OVERFLOW'}));
+test('result is immutable',()=>{const r=q([{skuId:'s1',qty:1}]);assert.equal(Object.isFrozen(r),true);assert.equal(Object.isFrozen(r.pricedLines[0]),true);});
