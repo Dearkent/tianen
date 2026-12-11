@@ -1,0 +1,18 @@
+.realm-section{border:1px solid #ddd7c5}
+.realm-kicker{font-family:KaiTi,STKaiti,serif;letter-spacing:.16em;color:#9e503e;font-size:.78em;margin-bottom:12rpx}
+.realm-current{text-align:center;margin:24rpx 0;padding:20rpx 16rpx;background:linear-gradient(145deg,#faf7ee,#eff3ed);border:1px solid #e0ddcf;border-radius:12rpx}
+.realm-large{font-family:KaiTi,STKaiti,serif;font-size:1.55em;letter-spacing:.16em;color:#315e50}
+.realm-meaning{font-family:KaiTi,STKaiti,serif;color:#415d4f;margin:10rpx auto 12rpx;line-height:1.7}
+.realm-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12rpx;margin:26rpx 0 12rpx}
+.realm-tile{min-width:0;text-align:center;padding:18rpx 6rpx 14rpx;border:1px solid #dfdfd5;border-radius:12rpx;background:#fcfbf7;box-sizing:border-box}
+.realm-locked{opacity:.43;filter:grayscale(1)}
+.realm-active{border-color:#bc9362;background:#fff8e9;box-shadow:0 0 0 2rpx rgba(188,147,98,.12)}
+.realm-medallion{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;width:92rpx;height:92rpx;border:3rpx double #c6a477;border-radius:50%;margin:0 auto 10rpx;color:#916d3e;background:radial-gradient(circle at 35% 27%,#fdf9e8,#e8e8d8)}
+.realm-unlocked .realm-medallion{border-color:#8ba98a;background:radial-gradient(circle at 30% 25%,#fff7dc,#d4e8d7);color:#375f4d}
+.realm-active .realm-medallion{border-color:#b27f47;background:radial-gradient(circle at 30% 22%,#fff8d9,#ecc99f);color:#8e542a}
+.realm-sign{font-family:serif;font-size:1.15em;line-height:1.15}
+.realm-symbol{font-size:.48em;line-height:1}
+.realm-name{font-family:KaiTi,STKaiti,serif;font-size:.95em;white-space:nowrap;color:#2d4c40}
+.realm-seal{font-size:.63em;color:#98724b;letter-spacing:.04em}
+.font-150 .realm-grid{gap:6rpx}
+.font-150 .realm-medallion{width:75rpx;height:75rpx}
