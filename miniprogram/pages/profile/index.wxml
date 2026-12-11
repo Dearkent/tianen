@@ -1,1 +1,20 @@
-<view class="wrap {{uiClass}}"><editorial-heading title="我的四时" kicker="一日一记 · 日有所得" description="个人空间 · 尚未接入账户" artwork="profile" showArt="{{prefs.theme==='song'}}"/><view class="editorial-space"></view><view class="card"><view class="heading">我的生活</view><button bindtap="openPush">四时健康推送</button><button class="secondary" bindtap="openLab">动效实验室</button><button class="secondary" bindtap="openData">我的数据 · 隐私与导出</button><view class="muted">本机健康数据原型已接入；订单、地址、会员及账户级数据管理待开发。</view></view><view class="card"><view class="heading">主题风格</view><button class="secondary" wx:for="{{themes}}" wx:key="id" data-id="{{item.id}}" bindtap="changeTheme">{{item.name}}{{prefs.theme===item.id?' · 已选':''}}</button></view><view class="card"><view class="heading">阅读与动效</view><button class="secondary" wx:for="{{scales}}" wx:key="*this" data-scale="{{item}}" bindtap="changeFont">{{item}}%{{prefs.scale===item?' · 已选':''}}</button><view class="row"><text class="label">减少装饰动效</text><switch checked="{{prefs.reduced}}" bindchange="changeMotion" color="#267d72"/></view></view></view>
+<view class="wrap {{uiClass}}"><editorial-heading title="我的四时" kicker="一日一记 · 日有所得" description="个人空间 · 尚未接入账户" artwork="profile" showArt="{{prefs.theme==='song'}}"/><view class="editorial-space"></view><view class="card"><view class="heading">我的生活</view><button bindtap="openPush">四时健康推送</button><button class="secondary" bindtap="openLab">动效实验室</button><button class="secondary" bindtap="openData">我的数据 · 隐私与导出</button><view class="muted">本机健康数据原型已接入；订单、地址、会员及账户级数据管理待开发。</view></view><view class="card realm-section">
+  <view class="realm-kicker">生命九境 · 本机演示</view>
+  <view class="heading">一日一知，渐入天和</view>
+  <view class="muted">每点击一次，仅在本机解锁一个测试等级；不增加正式积分，不改变真实会员权益。</view>
+  <view wx:if="{{realmDemo}}" class="realm-current">
+    <view class="realm-large">{{realmDemo.level.name}}</view>
+    <view class="realm-meaning">{{realmDemo.step===0?'点击下方按钮，从「知止」开启九境之旅。':realmDemo.level.meaning}}</view>
+    <view class="muted">测试进度 {{realmDemo.step}} / 9</view>
+  </view>
+  <view wx:if="{{realmDemoError}}" class="muted">{{realmDemoError}}</view>
+  <view class="realm-grid" wx:if="{{realmDemo}}">
+    <view wx:for="{{realmDemo.realms}}" wx:key="index" class="realm-tile {{item.current?'realm-active':''}} {{item.unlocked?'realm-unlocked':'realm-locked'}}">
+      <view class="realm-medallion"><text class="realm-sign">{{item.index}}</text><text class="realm-symbol">✦</text></view>
+      <view class="realm-name">{{item.name}}</view>
+      <view class="realm-seal">{{item.seal}}</view>
+    </view>
+  </view>
+  <button bindtap="demoCheckin" disabled="{{!realmDemo || realmDemo.completed}}">{{realmDemo && realmDemo.completed?'九境圆满 · 测试已完成':'测试签到 · 晋升一级'}}</button>
+  <button class="secondary" bindtap="demoReset">重置九境测试</button>
+</view><view class="card"><view class="heading">主题风格</view><button class="secondary" wx:for="{{themes}}" wx:key="id" data-id="{{item.id}}" bindtap="changeTheme">{{item.name}}{{prefs.theme===item.id?' · 已选':''}}</button></view><view class="card"><view class="heading">阅读与动效</view><button class="secondary" wx:for="{{scales}}" wx:key="*this" data-scale="{{item}}" bindtap="changeFont">{{item}}%{{prefs.scale===item?' · 已选':''}}</button><view class="row"><text class="label">减少装饰动效</text><switch checked="{{prefs.reduced}}" bindchange="changeMotion" color="#267d72"/></view></view></view>
