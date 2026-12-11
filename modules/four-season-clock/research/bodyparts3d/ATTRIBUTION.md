@@ -1,5 +1,0 @@
-# BodyParts3D mesh attribution
-Source mirror: https://github.com/jixiangying/anatomy/tree/be67a977abe25a36f59793fda86a506618fd4d27
-Original dataset: BodyParts3D 4.0 ISA, DBCLS. https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html
-Raw OBJ files byte-identical to mirror Git blobs; preserve original header and historical license CC BY-SA 2.1 Japan (https://creativecommons.org/licenses/by-sa/2.1/jp/). Attribution: BodyParts3D, (c) The Database Center for Life Science licensed under CC Attribution-Share Alike 2.1 Japan.
-Official archive notice dated 2026-11-26 says download data through the official archive are now CC BY 4.0 (https://dbarchive.biosciencedbc.jp/update_histories/180). Do not assume this automatically changes derivative/mirror terms; retain mirror terms for these files. No mesh modifications in repository; display uses shared rotation, translation, scale and color. FMA/representation/element IDs from mirror's ISA tables, not AI translations. Official archive byte comparison and anatomical orientation/registration review pending.
