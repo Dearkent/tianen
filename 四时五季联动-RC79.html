@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>四时五季时钟 RC7.9 · 人体经络联动</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif;background:#07141d;color:#e8eeda}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 30% 0,#1a393f,#07141d 65%)}
+header{padding:24px max(18px,calc((100vw - 1440px)/2));border-bottom:1px solid #b3c7b322}
+small{color:#a8c7bc;letter-spacing:.12em}h1{font-family:serif;font-size:clamp(25px,3vw,40px);font-weight:400;letter-spacing:.08em;margin:8px 0}p{line-height:1.65}
+main{max-width:1440px;padding:18px;margin:auto;display:grid;grid-template-columns:minmax(310px,440px) minmax(0,1fr);gap:16px}
+.panel{border:1px solid #9ebfa231;border-radius:20px;background:#102631b8;overflow:hidden}
+.clock{padding:20px;position:sticky;top:0;align-self:start}
+#dial{width:100%;display:block;max-width:430px;margin:0 auto;touch-action:manipulation}
+#dial .sector{cursor:pointer;stroke:#a0c9a73d;stroke-width:1;transition:fill .2s}
+#dial .sector:hover,#dial .sector:focus{stroke:#d6e9af;stroke-width:2}
+#dial text{pointer-events:none;font-family:serif}#dial .tick{fill:#adcad0}
+.detail{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.metric{background:#09202c;padding:12px;border-radius:12px;border:1px solid #ffffff13}
+.metric small{font-size:11px}.metric strong{display:block;margin-top:5px;font-size:18px;color:#f4e6b5;font-weight:500}
+button{border:1px solid #8daf9d55;background:#183846;color:#e6eee2;border-radius:9px;padding:10px 13px;cursor:pointer;font:inherit}
+button:hover,button:focus-visible{border-color:#cfdfa8;outline:none}button[aria-pressed=true]{background:#365448;border-color:#c9dfa1}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}input[type=range]{width:100%;accent-color:#cee4a2}
+#timeLabel{font-variant-numeric:tabular-nums;color:#eacb9b;font-size:20px}
+#seasonStrip{display:flex;gap:4px;margin:13px 0 3px}
+#seasonStrip span{flex:1;text-align:center;font-size:12px;padding:8px 1px;border-radius:6px;background:#1b3541;color:#a9c4bf}
+#seasonStrip span.active{background:#536149;color:#fff5cc}
+#sync{font-size:12px;color:#a9c6c7;min-height:32px}
+.viewer{height:calc(100vh - 165px);min-height:660px}
+.viewer iframe{border:0;width:100%;height:100%;background:#08141e}
+.note{font-size:12px;color:#a5bfc4;line-height:1.75}
+@media(max-width:900px){main{grid-template-columns:1fr}.clock{position:static}.viewer{height:900px;min-height:600px}}
+</style></head>
+<body><header><small>天恩一滴 · 三知园 · 四时生命仪 / RC7.9</small><h1>天地有节律，人身有循行</h1><p>四时五季时钟 × 十二时辰 × 真实人体三维观察</p></header>
+<main>
+<section class="panel clock" aria-label="四时五季时钟">
+<svg id="dial" viewBox="0 0 400 400" role="group" aria-label="可点选十二时辰的圆形时钟"></svg>
+<div class="detail">
+<div class="metric"><small>观察时辰</small><strong id="hourName">—</strong></div>
+<div class="metric"><small>传统配属经脉</small><strong id="channelName">—</strong></div>
+<div class="metric"><small>当前五季</small><strong id="seasonName">—</strong></div>
+<div class="metric"><small>节气（近似）</small><strong id="jieqiName">—</strong></div>
+</div>
+<div id="seasonStrip" aria-label="五季示意"></div>
+<p>观察时间 <strong id="timeLabel">—</strong></p>
+<input id="timeSlider" type="range" min="0" max="1439" step="5" value="480" aria-label="拖动观察一天十二时辰">
+<div class="controls">
+<button id="now" aria-pressed="true">跟随本地时间</button><button id="prev">上一时辰</button><button id="next">下一时辰</button>
+</div>
+<p id="sync" role="status"></p>
+<p class="note">五季采用“春、夏、长夏、秋、冬”的教学划分；节气日期采用简化近似，不是天文历算结果。子时为23:00—01:00。十二时辰经脉配属属于传统文化知识，不表示该时刻仅有一条经脉活动。</p>
+<p class="note">右侧直接复用 RC7.8 已打包的真实三维人体与候选穴位，不以示意人体替代。显示的候选坐标未经专业定位审校，不能作为临床依据。</p>
+</section>
+<section class="panel viewer" aria-label="真实三维人体"><iframe id="human" src="./启动预览.html" title="RC7.8 真实人体经络三维预览" loading="eager"></iframe></section>
+</main>
+<script>
+'use strict';
+const channels=[
+['子','胆','足少阳胆经'],['丑','肝','足厥阴肝经'],['寅','肺','手太阴肺经'],['卯','大肠','手阳明大肠经'],
+['辰','胃','足阳明胃经'],['巳','脾','足太阴脾经'],['午','心','手少阴心经'],['未','小肠','手太阳小肠经'],
+['申','膀胱','足太阳膀胱经'],['酉','肾','足少阴肾经'],['戌','心包','手厥阴心包经'],['亥','三焦','手少阳三焦经']];
+const terms=[['小寒',1,6],['大寒',1,20],['立春',2,4],['雨水',2,19],['惊蛰',3,6],['春分',3,21],['清明',4,5],['谷雨',4,20],['立夏',5,6],['小满',5,21],['芒种',6,6],['夏至',6,21],['小暑',7,7],['大暑',7,23],['立秋',8,8],['处暑',8,23],['白露',9,8],['秋分',9,23],['寒露',10,8],['霜降',10,23],['立冬',11,7],['小雪',11,22],['大雪',12,7],['冬至',12,22]];
+const $=id=>document.getElementById(id);
+let manual=null, selected=-1, lastSync='';const pad=n=>String(n).padStart(2,'0');
+function shichenIndex(minute){return Math.floor(((Math.floor(minute/60)+1)%24)/2);}
+function seasonAt(month,day){const x=month*100+day;return x>=1107||x<204?'冬':x<506?'春':x<707?'夏':x<808?'长夏':'秋';}
+function termAt(month,day){const md=month*100+day;let t=terms[terms.length-1];for(const it of terms){if(it[1]*100+it[2]<=md)t=it;}return t[0];}
+const svgNS='http://www.w3.org/2000/svg';
+function node(tag,attr,text){const el=document.createElementNS(svgNS,tag);for(const [k,v] of Object.entries(attr||{}))el.setAttribute(k,v);if(text!==undefined)el.textContent=text;return el}
+function polar(deg,r){const rad=(deg-90)*Math.PI/180;return [200+r*Math.cos(rad),200+r*Math.sin(rad)]}
+function wedge(a,b,r1,r2){const p=polar(a,r2),q=polar(b,r2),u=polar(b,r1),v=polar(a,r1);return 'M'+p.join(' ')+' A'+r2+' '+r2+' 0 0 1 '+q.join(' ')+' L'+u.join(' ')+' A'+r1+' '+r1+' 0 0 0 '+v.join(' ')+' Z'}
+const dial=$('dial');dial.appendChild(node('circle',{cx:200,cy:200,r:190,fill:'#0a202b',stroke:'#a2c29b','stroke-opacity':'.3'}));
+const sectors=[];
+for(let i=0;i<12;i++){
+ const mid=i*30;
+ const path=node('path',{d:wedge(mid-15,mid+15,110,181),class:'sector',fill:i%2?'#18343d':'#20414a',tabindex:'0',role:'button','aria-label':channels[i][0]+'时 '+channels[i][2]});
+ const select=()=>{manual=((i*2+23)%24)*60+30;selected=i;render()};
+ path.addEventListener('click',select);path.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select()}});
+ dial.appendChild(path);sectors.push(path);
+ const [x,y]=polar(mid,151);dial.appendChild(node('text',{x,y,'text-anchor':'middle','dominant-baseline':'middle',fill:'#d9e9d2','font-size':19},channels[i][0]));
+ const [x2,y2]=polar(mid,124);dial.appendChild(node('text',{x:x2,y:y2,'text-anchor':'middle','dominant-baseline':'middle',fill:'#aac9bf','font-size':12},channels[i][1]));
+}
+dial.appendChild(node('circle',{cx:200,cy:200,r:102,fill:'#0b2630',stroke:'#b2d2a0','stroke-opacity':'.38'}));
+dial.appendChild(node('text',{x:200,y:172,'text-anchor':'middle',fill:'#b1cebf','font-size':12},'四时五季'));
+dial.appendChild(node('text',{x:200,y:206,'text-anchor':'middle',fill:'#f3e6b5','font-size':28},'天人相应'));
+dial.appendChild(node('text',{x:200,y:231,'text-anchor':'middle',fill:'#9fb8bd','font-size':11},'十二时辰 · 十二正经'));
+const seasonNames=['春','夏','长夏','秋','冬'];seasonNames.forEach(s=>{const span=document.createElement('span');span.textContent=s;span.dataset.season=s;$('seasonStrip').appendChild(span)});
+function trySync(index){
+ const f=$('human');
+ try{
+   const d=f.contentDocument;if(!d||!d.getElementById('channelGrid'))return '人体页面尚在加载';
+   const live=d.getElementById('liveTime');
+   if(manual===null){if(live&&live.getAttribute('aria-pressed')!=='true')live.click();}
+   else {
+     if(live&&live.getAttribute('aria-pressed')==='true')live.click();
+     const buttons=[...d.querySelectorAll('#channelGrid button')];
+     const name=channels[index][2];
+     const match=buttons.find(b=>b.textContent.includes(name)||b.textContent.includes(channels[index][1]));
+     if(match && lastSync!==String(index)){match.click();lastSync=String(index)}
+     if(!match)return '人体已载入，未识别经脉按钮；可在右侧手动选择';
+   }
+   return '人体经络已联动 · '+(manual===null?'真实时间':'手动观察');
+ }catch(e){return '人体可独立操作；浏览器限制跨页面自动联动';}
+}
+function render(){
+ const date=new Date(), minute=manual===null?date.getHours()*60+date.getMinutes():manual;
+ const index=shichenIndex(minute), ch=channels[index], season=seasonAt(date.getMonth()+1,date.getDate());
+ $('hourName').textContent=ch[0]+'时';$('channelName').textContent=ch[2];$('seasonName').textContent=season;
+ $('jieqiName').textContent=termAt(date.getMonth()+1,date.getDate());
+ $('timeLabel').textContent=pad(Math.floor(minute/60))+':'+pad(minute%60)+(manual===null?' · 当前':' · 模拟');
+ $('timeSlider').value=minute;
+ $('now').setAttribute('aria-pressed',String(manual===null));
+ sectors.forEach((el,i)=>el.setAttribute('fill',i===index?'#92754b':i%2?'#18343d':'#20414a'));
+ document.querySelectorAll('[data-season]').forEach(el=>el.classList.toggle('active',el.dataset.season===season));
+ $('sync').textContent=trySync(index);
+}
+$('timeSlider').addEventListener('input',e=>{manual=Number(e.target.value);lastSync='';render()});
+$('now').addEventListener('click',()=>{manual=null;lastSync='';render()});
+$('prev').addEventListener('click',()=>{const n=manual===null?new Date().getHours()*60+new Date().getMinutes():manual;manual=(n+1440-120)%1440;lastSync='';render()});
+$('next').addEventListener('click',()=>{const n=manual===null?new Date().getHours()*60+new Date().getMinutes():manual;manual=(n+120)%1440;lastSync='';render()});
+$('human').addEventListener('load',()=>{lastSync='';render()});
+render();setInterval(()=>{if(manual===null)render()},30000);
+</script></body></html>
