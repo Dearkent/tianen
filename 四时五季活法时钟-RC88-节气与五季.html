@@ -8640,7 +8640,7 @@ function prevEvent(instant,names){let found=null;for(const e of eventsAround(ins
 function selectedTimeInstant(){return new Date(dateValue.getFullYear(),dateValue.getMonth(),dateValue.getDate(),Math.floor(minute/60),minute%60)}
 function currentSolarTerm(dt){return prevEvent(dt,SOLAR_NAMES)}
 function currentJieMonth(dt){const event=prevEvent(dt,JIE_BOUNDS);return {event,index:JIE_BOUNDS.indexOf(event.name)}}
-function currentSeasonModel(dt){const names=["立春","立夏","小暑","立秋","立冬"];if(earthMode==="long")return seasonal[names.indexOf(prevEvent(dt,names).name)];const four=["立春","立夏","立秋","立冬"],next=eventsAround(dt.getFullYear()).find(e=>four.includes(e.name)&&e.instant>dt);if(next&&(next.instant-dt)<=18*86400000)return seasonal[2];const last=prevEvent(dt,four);return seasonal[{立春:0,立夏:1,立秋:3,立冬:4}[last.name]]}
+function currentSeasonModel(dt){const names=["立春","立夏","小暑","立秋","立冬"];if(earthMode==="long")return seasonal[names.indexOf(prevEvent(dt,names).name)];const four=["立春","立夏","立秋","立冬"],next=eventsAround(dt.getFullYear()).find(e=>four.includes(e.name)&&e.instant>dt);if(next&&(next.instant-dt)<=18*86400000)return {...seasonal[2],name:"四季土",title:"土 · 养化",description:"这是土寄四季、交节前十八日的教学解释，不等同长夏单列，更不能视作个人脾胃功能的检测结果。"};const last=prevEvent(dt,four);return seasonal[{立春:0,立夏:1,立秋:3,立冬:4}[last.name]]}
 function localTermTime(e){return e.instant.toLocaleString("zh-CN",{year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false})}
 const svg=$("dial");
 function elt(tag,attrs={},s){const e=document.createElementNS(ns,tag);for(const [key,value] of Object.entries(attrs))e.setAttribute(key,value);if(s!==undefined)e.textContent=s;return e}
