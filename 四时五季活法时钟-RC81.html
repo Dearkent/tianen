@@ -36,7 +36,7 @@ function ringPath(a,b,outer,inner){const p=xy(a,outer),q=xy(b,outer),r=xy(b,inne
 const wrap=elt("g");svg.appendChild(wrap);
 wrap.appendChild(elt("circle",{cx:210,cy:210,r:204,fill:"#0c252e",stroke:"#b7c99a","stroke-opacity":".45"}));
 for(let i=0;i<24;i++){const p=xy(i*15,192),q=xy(i*15,i%2?198:202);wrap.appendChild(elt("line",{x1:p[0],y1:p[1],x2:q[0],y2:q[1],stroke:"#e6d9b0","stroke-opacity":i%2?".28":".55"}));}
-const yearNeedle=elt("g",{id:"yearNeedle","aria-label":"当前日期在年轮中的位置"});yearNeedle.appendChild(elt("line",{x1:210,y1:210,x2:210,y2:10,stroke:"#dfc58d","stroke-width":1.5,"stroke-opacity":".85"}));yearNeedle.appendChild(elt("circle",{cx:210,cy:10,r:4,fill:"#f2daa2"}));wrap.appendChild(yearNeedle);const dayNeedle=elt("g",{id:"dayNeedle","aria-label":"一日时间指针"});dayNeedle.appendChild(elt("line",{x1:210,y1:210,x2:210,y2:69,stroke:"#a4e3d0","stroke-width":2,"stroke-opacity":".88"}));dayNeedle.appendChild(elt("circle",{cx:210,cy:69,r:3,fill:"#b9eee1"}));wrap.appendChild(dayNeedle);const monthPaths=[],hourPaths=[];
+const yearNeedle=elt("g",{id:"yearNeedle","aria-label":"当前日期在年轮中的位置"});yearNeedle.appendChild(elt("line",{x1:210,y1:210,x2:210,y2:10,stroke:"#dfc58d","stroke-width":1.5,"stroke-opacity":".85"}));yearNeedle.appendChild(elt("circle",{cx:210,cy:10,r:4,fill:"#f2daa2"}));const dayNeedle=elt("g",{id:"dayNeedle","aria-label":"一日时间指针"});dayNeedle.appendChild(elt("line",{x1:210,y1:210,x2:210,y2:69,stroke:"#a4e3d0","stroke-width":2,"stroke-opacity":".88"}));dayNeedle.appendChild(elt("circle",{cx:210,cy:69,r:3,fill:"#b9eee1"}));const monthPaths=[],hourPaths=[];
 for(let i=0;i<12;i++){
  const a=i*30,b=(i+1)*30;
  const p=elt("path",{d:ringPath(a,b,181,144),fill:i%2?"#25494c":"#30545a",stroke:"#aec6a6","stroke-opacity":".3",class:"sector",tabindex:0,role:"button","aria-label":"选择"+channels[i][0]+"时"});
@@ -48,7 +48,7 @@ for(let i=0;i<12;i++){
  q.addEventListener("click",()=>{selectedTab="month";render()});q.addEventListener("keydown",e=>{if(e.key==="Enter"){q.click()}});
  wrap.appendChild(q);monthPaths.push(q);const v=xy(a+15,128);wrap.appendChild(elt("text",{x:v[0],y:v[1]+4,fill:"#c8dbc1","text-anchor":"middle","font-size":12,"pointer-events":"none"},months[i][0]));
 }
-wrap.appendChild(elt("circle",{cx:210,cy:210,r:110,fill:"#0b2530",stroke:"#aec6a6","stroke-opacity":".5"}));
+wrap.appendChild(yearNeedle);wrap.appendChild(dayNeedle);wrap.appendChild(elt("circle",{cx:210,cy:210,r:110,fill:"#0b2530",stroke:"#aec6a6","stroke-opacity":".5"}));
 const center=elt("g",{class:"centerText"});
 const line1=elt("text",{x:210,y:188,"text-anchor":"middle","font-size":15,fill:"#bfd2b9"});
 const line2=elt("text",{x:210,y:226,"text-anchor":"middle","font-size":31,fill:"#f5e4b4","font-family":"Georgia,serif"});
