@@ -8632,7 +8632,7 @@ const SOLAR_CACHE=new Map();
 function solarEvents(year){
  if(SOLAR_CACHE.has(year))return SOLAR_CACHE.get(year);
  const table=Solar.fromYmd(year,6,15).getLunar().getJieQiTable();
- const events=SOLAR_NAMES.map(name=>{const solar=table[name];if(!solar)throw Error("missing "+name);const z=solar.toYmdHms().match(/[0-9]+/g).map(Number);return {name,instant:new Date(Date.UTC(z[0],z[1]-1,z[2],z[3]-8,z[4],z[5])),cnTime:solar.toYmdHms()}}).sort((a,b)=>a.instant-b.instant);
+ const events=SOLAR_NAMES.map(name=>{let solar=table[name];if(!solar||solar.getYear()!==year){solar=Solar.fromYmd(year+1,6,15).getLunar().getJieQiTable()[name]}if(!solar||solar.getYear()!==year){solar=Solar.fromYmd(year-1,6,15).getLunar().getJieQiTable()[name]}if(!solar||solar.getYear()!==year)throw Error("missing solar term for calendar year "+year+" "+name);const z=solar.toYmdHms().match(/[0-9]+/g).map(Number);return {name,instant:new Date(Date.UTC(z[0],z[1]-1,z[2],z[3]-8,z[4],z[5])),cnTime:solar.toYmdHms()}}).sort((a,b)=>a.instant-b.instant);
  SOLAR_CACHE.set(year,events);return events;
 }
 function eventsAround(year){return [year-1,year,year+1].flatMap(solarEvents).sort((a,b)=>a.instant-b.instant)}
