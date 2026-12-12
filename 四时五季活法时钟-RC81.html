@@ -28,7 +28,7 @@ const dayPart=m=>m<300||m>=1260?["夜半","冬","藏"]:m<660?["朝","春","生"]
 const meridianIndex=m=>Math.floor(((Math.floor(m/60)+1)%24)/2);
 function seasonOf(m,d){let md=m*100+d;return md>=1107||md<204?seasonal[4]:md<506?seasonal[0]:md<707?seasonal[1]:md<808?seasonal[2]:seasonal[3]}
 function termOf(m,d){let md=m*100+d,res=terms[23];for(const term of terms)if(term[1]*100+term[2]<=md)res=term;return res[0]}
-function monthOf(m,d){let md=m*100+d;let idx=(m+9)%12;if(d<([6,4,6,5,6,6,7,8,8,8,7,7][m-1]))idx=(idx+11)%12;return months[idx]}
+function monthOf(m,d){let md=m*100+d;let idx=(m+10)%12;if(d<([6,4,6,5,6,6,7,8,8,8,7,7][m-1]))idx=(idx+11)%12;return months[idx]}
 const svg=$("dial");
 function elt(tag,attrs={},s){const e=document.createElementNS(ns,tag);for(const [key,value] of Object.entries(attrs))e.setAttribute(key,value);if(s!==undefined)e.textContent=s;return e}
 function xy(theta,r){const a=(theta-90)*Math.PI/180;return [210+r*Math.cos(a),210+r*Math.sin(a)]}
