@@ -8869,8 +8869,8 @@ function setManualDate(v){if(!/^\d{4}-\d{2}-\d{2}$/.test(v))return;const [y,m,d]
 $("date").addEventListener("change",e=>setManualDate(e.target.value));
 $("minute").addEventListener("input",e=>{minute=Number(e.target.value);manual=true;render()});
 $("now").addEventListener("click",()=>{manual=false;render()});
-$("prev").addEventListener("click",()=>{manual=true;minute=(minute+1320)%1440;render()});
-$("next").addEventListener("click",()=>{manual=true;minute=(minute+120)%1440;render()});
+$("prev").addEventListener("click",()=>{manual=true;if(minute<120)dateValue.setDate(dateValue.getDate()-1);minute=(minute+1320)%1440;render()});
+$("next").addEventListener("click",()=>{manual=true;if(minute>=1320)dateValue.setDate(dateValue.getDate()+1);minute=(minute+120)%1440;render()});
 document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{selectedTab=b.dataset.tab;render()}));
 
 const THEME_KEY="sz-clock-theme-v1";
