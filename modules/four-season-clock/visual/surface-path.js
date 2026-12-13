@@ -103,6 +103,7 @@ function sampleArc(points,progress){
   const {total,cumulative}=arcLengths(points);
   const target=Math.max(0,Math.min(1,progress))*total;
   if(target===0)return points[0].slice();
+  if(target===total)return points[points.length-1].slice(); // exact endpoint; avoid floating-point drift
   for(let i=1;i<cumulative.length;i++){
     if(target<=cumulative[i]||i===cumulative.length-1){
       const t=Math.max(0,Math.min(1,(target-cumulative[i-1])/(cumulative[i]-cumulative[i-1])));
