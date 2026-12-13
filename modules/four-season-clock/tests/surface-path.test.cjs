@@ -93,3 +93,15 @@ test('missing point SP7 not bridged by geometric audit',()=>{
  assert.ok(!report.fragments.some(f=>f.a==='SP6'&&f.b==='SP7'));
  assert.equal(report.routeComplete,false);
 });
+
+test('invalid thresholds and duplicate point IDs fail closed',()=>{
+ const mesh=flat();
+ assert.throws(()=>traceSurfaceSegment(mesh,[.1,.1,0],[.5,.5,0],{stepLength:0}),RangeError);
+ assert.throws(()=>traceSurfaceSegment(mesh,[.1,.1,0],[.5,.5,0],{maxSteps:0}),RangeError);
+ assert.throws(()=>traceSurfaceSegment(mesh,[.1,.1,0],[.5,.5,0],{minNormalDot:Infinity}),RangeError);
+ const a=JSON.parse(JSON.stringify(atlas));
+ const sp3=a.points.find(p=>p.code==='SP3');a.points.push({...sp3});
+ const report=auditAtlasSurface(a,analyzeAtlas(a),humanMesh());
+ assert.ok(report.fragments.some(f=>f.reason==='ambiguous-duplicate-code'&&f.a==='SP3'));
+ assert.equal(report.routeComplete,false);
+});
