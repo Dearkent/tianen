@@ -14,7 +14,7 @@
 
 | **FSC-L003** | 三维人体网格、三角面贴附、法线审查与光点弧长 | FSC-F03 / surface audit | [第3课原文（固定 commit）](https://github.com/Dearkent/tianen/blob/72702a854f41f430824d7c0efbe77cd82922c5f4/modules/four-season-clock/docs/learning/LESSON-003-surface-projection-arclength.md) | [surface-path.js](https://github.com/Dearkent/tianen/blob/72702a854f41f430824d7c0efbe77cd82922c5f4/modules/four-season-clock/visual/surface-path.js) |
 | **FSC-L004** | 预计算、三维渲染与弧长光点 | RC9.6 / 路径接入 | [第4课原文（固定 commit）](https://github.com/Dearkent/tianen/blob/da775055f65892676cd8427c6d3abd114880b940/modules/four-season-clock/docs/learning/LESSON-004-render-pipeline.md) | [RC9.6 离线三维版](https://github.com/Dearkent/tianen/blob/90f0cde6af13b6946206e6c3b95dc2f5f72f641c/modules/four-season-clock/web/rc96-mobile-surface-offline.html) |
-| **FSC-L005** | 21穴标准位置、独立研究证据与安全资料 | RC9.7 / F06 | [第5课原文（固定 commit）](https://github.com/Dearkent/tianen/blob/7e76d9138857b496c4682cd8a437f2404e394b62/modules/four-season-clock/docs/learning/LESSON-005-pointcards-evidence.md) | [RC9.7 离线知识卡页面](https://github.com/Dearkent/tianen/blob/de9f79e90bcf0dd1e22b9afba887b9b062dc8421/modules/four-season-clock/web/rc97-mobile-pointcards-offline.html) |
+| **FSC-L005** | 21穴标准位置、独立研究证据与安全资料 | RC9.7 / F06 | [第5课原文（固定 commit）](https://github.com/Dearkent/tianen/blob/7e76d9138857b496c4682cd8a437f2404e394b62/modules/four-season-clock/docs/learning/LESSON-005-pointcards-evidence.md) | [RC9.7 离线知识卡页面](https://github.com/Dearkent/tianen/blob/93f9d513d8da2016fc26a591b225892df7292bec/modules/four-season-clock/web/rc97-mobile-pointcards-offline.html) |
 > 注意：第1课的 RC9.5 HTML 源码在其首次提交 `7d462638df2409c90be9b23fe75c9c4eb5694270` 中创建，以上链接指向创建第1课时的 `4bdfc957…` 快照，其内容相同；第2课的审查模块创建于 `e8b27ba9c45d899ea4a47f0fc9e4dd34f6b1815a`。
 
 ## 正在做什么
@@ -70,4 +70,5 @@
 
 | 日期 | 课程 | 勘误内容 | 修订链接 |
 |---|---|---|---|
+| 2026-12-13 | FSC-L005 | 临床研究源绑定特定穴位并追加跨穴位错配测试；原课程不覆盖。 | [第5课勘误](ERRATA-005-study-point-scope.md) |
 | 2026-12-13 | FSC-L001/L002/L003 | 课程 Markdown 代码围栏与行内代码标记误加转义字符，已修复并更新冻结版本链接；不影响功能源码和经络数据。 | [格式校正记录](https://github.com/Dearkent/tianen/blob/72702a854f41f430824d7c0efbe77cd82922c5f4/modules/four-season-clock/docs/learning/LESSON-003-surface-projection-arclength.md) |
