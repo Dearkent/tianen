@@ -101,14 +101,36 @@
       "prerequisites": [
         "FSC-L003"
       ]
+    },
+    {
+      "id": "FSC-L005",
+      "title": "穴位标准定位、知识卡结构、研究证据与来源校验",
+      "status": "archived",
+      "date": "2026-12-13",
+      "version": "RC9.7",
+      "task": "FSC-F06",
+      "path": "modules/four-season-clock/docs/learning/LESSON-005-pointcards-evidence.md",
+      "snapshotSha": "7e76d9138857b496c4682cd8a437f2404e394b62",
+      "relatedCode": [
+        "modules/four-season-clock/knowledge/sp-point-cards.json",
+        "modules/four-season-clock/knowledge/point-card-core.js",
+        "modules/four-season-clock/web/rc97-mobile-pointcards-offline.html",
+        "modules/four-season-clock/tests/point-card.test.cjs",
+        "modules/four-season-clock/tests/rc97-pointcard-integration.test.cjs"
+      ],
+      "topics": [
+        "source-provenance",
+        "knowledge-json",
+        "medical-evidence",
+        "clinical-safety",
+        "reference-traceability"
+      ],
+      "prerequisites": [
+        "FSC-L004"
+      ]
     }
   ],
   "proposed": [
-    {
-      "id": "FSC-L005",
-      "topic": "穴位知识卡结构、标准出处、传统作用与证据级别",
-      "status": "planned"
-    },
     {
       "id": "FSC-L006",
       "topic": "时钟与经络统一状态、三维联动和多端验收",
