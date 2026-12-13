@@ -27,7 +27,7 @@ body[data-hide-terms=true] #termRing>*{visibility:hidden}
 #dial{touch-action:none}#yearNeedle,#dayNeedle{pointer-events:none}#termRing text{font-size:8px}@media(max-width:560px){.clockWrap{margin:0 -8px}}.termDeck{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin-top:12px}.termDeck button{font-size:12px;padding:7px 2px;background:#09242b;border-color:#ffffff1b}.termDeck button[aria-current=true]{background:#745f3a;border-color:#e0c68e;color:#fff8dd}.modeRow{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:10px 0}.modeRow button{font-size:12px;padding:8px 9px}.modeRow button[aria-pressed=true]{background:#50694c;border-color:#d5cca2}.modeNote{font-size:12px;color:#acc6b8;margin:8px 0}@media(max-width:460px){.termDeck{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .termDetail{margin:13px 0 0;padding:15px;background:linear-gradient(145deg,#112b31,#0b2229);border-radius:16px;border:1px solid #d8cea330}.termDetailHead{display:flex;align-items:center;justify-content:space-between;gap:10px}.termDetail h3{margin:5px 0 10px;color:#e6d5a4}.houList{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:10px 0}.houItem{display:flex;flex-direction:column;gap:5px;padding:11px 8px;background:#122d34;border:1px solid #ffffff15;border-radius:11px}.houItem small{color:#9fbdaf}.houItem strong{font-size:12px;font-weight:500;line-height:1.6}.houItem[aria-current=true]{border-color:#d9c58e;background:#4d503b}#termAdvice{color:#dfddc3}@media(max-width:420px){.termDetail{padding:12px}.houItem{padding:9px 6px}.houItem strong{font-size:11px}} 
 
-/* === RC9.2.1 visual design system / original work === */
+/* === RC9.2.2 visual design system / original work === */
 :root{--panelEdge:#d8c39131;--dialLum:#e8d6a3;--deepShadow:#010f12;--fontCulture:"Songti SC","STSong","Noto Serif CJK SC","SimSun",serif}
 body{background:radial-gradient(ellipse 76% 55% at 50% -9%,#42534d55,transparent 75%),radial-gradient(ellipse 45% 55% at 3% 95%,#1c3f4655,transparent 75%),#0b1d23}
 header{max-width:1350px;min-height:109px;border-bottom:1px solid #d5bf8f28;position:relative}
@@ -76,7 +76,7 @@ body[data-theme=celestial] .panel:first-child{background:radial-gradient(circle 
 @media(max-width:355px){header h1{font-size:25px}.termDeck{grid-template-columns:repeat(4,minmax(0,1fr))}.toolrow input[type=date]{width:145px}.clock-epigraph{font-size:11px}.dial-legend{gap:6px}}
 @media(prefers-reduced-motion:reduce){.clockWrap::before{animation:none}.sector{transition:none}#yearNeedle,#dayNeedle{transition:none!important}}
 
-/* RC9.2.1: tested narrow-screen containment / no horizontal overflow */
+/* RC9.2.2: tested narrow-screen containment / no horizontal overflow */
 @media(max-width:600px){
  html,body{max-width:100%;overflow-x:clip}
  main{display:grid;width:100%;max-width:100%;min-width:0;grid-template-columns:minmax(0,1fr)}
@@ -92,7 +92,7 @@ body[data-theme=celestial] .panel:first-child{background:radial-gradient(circle 
  .dial-legend{font-size:9px}
 }
 
-/* RC9.2.1 user-visible acceptance release: compact introduction and touch usability */
+/* RC9.2.2 user-visible acceptance release: compact introduction and touch usability */
 .acceptance-intro{margin:4px 0 12px;padding:9px 12px;border:1px solid #cdb88938;border-radius:10px;color:#cbd7cd;background:#122d3152;font-size:12px;line-height:1.7}
 .acceptance-intro strong{color:#ead7a6}
 #dial{touch-action:none}
@@ -118,9 +118,9 @@ body[data-theme=celestial] .panel:first-child{background:radial-gradient(circle 
 #lifeModeBtn[aria-pressed=true]{border-color:#e5d39c;background:#48665b}
 @media(prefers-reduced-motion:reduce){#humanLayer .humanActiveRoute{transition:none!important}}
 </style></head><body>
-<header><div><small>三知养生 · 五法之活法</small><h1>与四时合其序</h1><p class="mini">观天地之时 · 知生命之序 · 行顺时之法</p></div><span class="pill">四时五季钟 RC9.2.1</span></header>
+<header><div><small>三知养生 · 五法之活法</small><h1>与四时合其序</h1><p class="mini">观天地之时 · 知生命之序 · 行顺时之法</p></div><span class="pill">四时五季钟 RC9.2.2</span></header>
 <main><section class="panel"><div class="headline"><div><small id="dateLabel"></small><h2>天地时序</h2></div><div style="text-align:right"><small id="timeStatus">实时观察</small><div class="time" id="clockTime">—</div></div></div>
-<div class="themeRow" aria-label="时钟视觉风格"><span class="quiet">视觉主题</span><button type="button" class="themeBtn" data-theme="ink">宋韵</button><button type="button" class="themeBtn" data-theme="default">原典</button><button type="button" class="themeBtn" data-theme="celestial">星仪</button><button type="button" id="reliefBtn" aria-pressed="false">立体转盘</button><button type="button" id="lifeModeBtn" aria-pressed="true">中心人体：开启</button></div><div class="toolrow" aria-label="历盘层级控制"><button id="unfold" type="button" aria-pressed="false">展开历盘</button><button id="detailSwitch" type="button" aria-pressed="true">隐藏节气标签</button><span class="quiet">分层模式在普通浏览器使用 SVG 投影展开，不依赖三维引擎。</span></div><div class="acceptance-intro"><strong>RC9.2.1 · 可视化验收</strong>　可拖动外缘选择日期、拖动时辰环选择时间；点节气或切换主题查看不同层次。所有传统知识为学习展示。</div><div class="clock-epigraph">观天地 · 知生命 · 行活法</div><div class="clockWrap"><svg id="dial" viewBox="0 0 420 420" role="group" aria-label="外圈十二时辰，内圈十二月建，下面另有十二经脉循行图"></svg></div><div class="dial-legend" aria-label="时钟指针颜色说明"><span><i></i>全年日期</span><span><i></i>一日时刻</span><span><i></i>五季节律</span></div><section class="meridianArea" aria-label="十二经脉流注循行可视化">
+<div class="themeRow" aria-label="时钟视觉风格"><span class="quiet">视觉主题</span><button type="button" class="themeBtn" data-theme="ink">宋韵</button><button type="button" class="themeBtn" data-theme="default">原典</button><button type="button" class="themeBtn" data-theme="celestial">星仪</button><button type="button" id="reliefBtn" aria-pressed="false">立体转盘</button><button type="button" id="lifeModeBtn" aria-pressed="true">中心人体：开启</button></div><div class="toolrow" aria-label="历盘层级控制"><button id="unfold" type="button" aria-pressed="false">展开历盘</button><button id="detailSwitch" type="button" aria-pressed="true">隐藏节气标签</button><span class="quiet">分层模式在普通浏览器使用 SVG 投影展开，不依赖三维引擎。</span></div><div class="acceptance-intro"><strong>RC9.2.2 · 可视化验收</strong>　可拖动外缘选择日期、拖动时辰环选择时间；点节气或切换主题查看不同层次。所有传统知识为学习展示。</div><div class="clock-epigraph">观天地 · 知生命 · 行活法</div><div class="clockWrap"><svg id="dial" viewBox="0 0 420 420" role="group" aria-label="外圈十二时辰，内圈十二月建，下面另有十二经脉循行图"></svg></div><p class="quiet" style="margin:5px 3px 8px;text-align:center">中心光流表示传统时辰配经的视觉示意，不是实时人体气血检测；路径暂非审定的体表经脉几何。</p><div class="dial-legend" aria-label="时钟指针颜色说明"><span><i></i>全年日期</span><span><i></i>一日时刻</span><span><i></i>五季节律</span></div><section class="meridianArea" aria-label="十二经脉流注循行可视化">
 <div class="meridianHeading"><div><small>人体经脉 · 十二经循环</small><h3>循行相接 · 周而复始</h3></div><button type="button" id="meridianOpen" aria-pressed="false">展开循行</button></div>
 <div id="meridianBody" hidden><svg id="meridianCycle" viewBox="0 0 420 420" role="img" aria-label="十二经脉传统循行衔接示意，突出当前时辰配属"></svg><p id="meridianCurrent" class="meridianCurrent" aria-live="polite"></p><p class="quiet">经脉循行衔接：肺→大肠→胃→脾→心→小肠→膀胱→肾→心包→三焦→胆→肝→肺。与十二时辰配属是两种不同的知识关系；此图表示相接次序，<strong>不是人体解剖位置图</strong>。</p></div>
 </section><div class="termDeck" id="termDeck" aria-label="二十四节气列表"></div><div class="termDetail" aria-label="本节气三候与生活建议"><div class="termDetailHead"><div><small>节气 · 三候</small><h3 id="termDetailName">—</h3></div><span class="pill">顺时活法</span></div><div id="houList" class="houList"></div><p id="termAdvice" class="mini"></p><p class="quiet" id="termClassicDate"></p><p class="quiet">三候依据传统物候文献按节气后的约五日分段推算，并非所在地实测物候；传统节气时间与实际气候应分别理解。</p></div>
@@ -8766,7 +8766,7 @@ const wrap=elt("g");svg.appendChild(wrap);
 wrap.appendChild(elt("circle",{cx:210,cy:210,r:204,fill:"#0c252e",stroke:"#b7c99a","stroke-opacity":".45"}));
 for(let i=0;i<24;i++){const p=xy(i*15,192),q=xy(i*15,i%2?198:202);wrap.appendChild(elt("line",{x1:p[0],y1:p[1],x2:q[0],y2:q[1],stroke:"#e6d9b0","stroke-opacity":i%2?".28":".55"}));}
 const yearNeedle=elt("g",{id:"yearNeedle","aria-label":"当前日期在年轮中的位置"});yearNeedle.appendChild(elt("line",{x1:210,y1:210,x2:210,y2:10,stroke:"#dfc58d","stroke-width":1.5,"stroke-opacity":".85"}));yearNeedle.appendChild(elt("circle",{cx:210,cy:10,r:4,fill:"#f2daa2"}));const dayNeedle=elt("g",{id:"dayNeedle","aria-label":"一日时间指针"});dayNeedle.appendChild(elt("line",{x1:210,y1:210,x2:210,y2:69,stroke:"#a4e3d0","stroke-width":2,"stroke-opacity":".88"}));dayNeedle.appendChild(elt("circle",{cx:210,cy:69,r:3,fill:"#b9eee1"}));
-// RC9.2.1: positions computed from local-calendar-year solar-term instants, not equal-angle ecliptic coordinates.
+// RC9.2.2: positions computed from local-calendar-year solar-term instants, not equal-angle ecliptic coordinates.
 const termRing=elt("g",{id:"termRing","aria-label":"二十四节气公历年环（交节时刻定位）"});
 wrap.appendChild(termRing);
 const seasonArcs=elt("g",{id:"seasonArcs","aria-label":"五季颜色带"});wrap.appendChild(seasonArcs);const earthOverlay=elt("g",{id:"earthOverlay","aria-label":"土寄四季色带"});wrap.appendChild(earthOverlay);
