@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "project": "四时五季钟",
+  "canonicalIndex": "modules/four-season-clock/docs/learning/INDEX.md",
+  "updatePolicy": "append-only-lessons; maintain immutable git SHAs; corrections via errata",
+  "lessons": [
+    {
+      "id": "FSC-L001",
+      "title": "手机 UI 与代码审查",
+      "status": "archived",
+      "date": "2026-12-13",
+      "version": "RC9.5",
+      "task": "mobile-ui",
+      "path": "modules/four-season-clock/docs/rc95-mobile-ui-lesson-01.md",
+      "snapshotSha": "4bdfc957ed1662ce088c1ed2d323bcc4a48fa972",
+      "relatedCode": [
+        "modules/four-season-clock/web/rc95-mobile-learning-offline.html",
+        "modules/four-season-clock/tests/rc95-mobile-learning.test.mjs"
+      ],
+      "topics": [
+        "UI",
+        "UX",
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "code-review"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "FSC-L002",
+      "title": "穴位 JSON 与经络路径断点审查",
+      "status": "archived",
+      "date": "2026-12-13",
+      "version": "FSC-F02",
+      "task": "route-coverage-audit",
+      "path": "modules/four-season-clock/docs/learning/LESSON-002-acupoint-json-route-audit.md",
+      "snapshotSha": "d606b8a9b3c7ba1baf4d59bfe6df8bfb53fa4dad",
+      "relatedCode": [
+        "modules/four-season-clock/visual/route-audit.js",
+        "modules/four-season-clock/tests/route-audit.test.cjs"
+      ],
+      "topics": [
+        "JSON",
+        "3D-coordinates",
+        "data-validation",
+        "route-gaps",
+        "tests"
+      ],
+      "prerequisites": [
+        "FSC-L001"
+      ]
+    }
+  ],
+  "proposed": [
+    {
+      "id": "FSC-L003",
+      "topic": "三维经络贴体投影与弧长",
+      "status": "planned"
+    },
+    {
+      "id": "FSC-L004",
+      "topic": "穴位证据与知识卡",
+      "status": "planned"
+    },
+    {
+      "id": "FSC-L005",
+      "topic": "时钟驱动三维流光",
+      "status": "planned"
+    }
+  ]
+}
