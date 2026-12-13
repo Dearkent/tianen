@@ -6,15 +6,15 @@
 
 四时五季钟最终要把人体经络与时钟放在同一界面。在此之前必须知道：每条经络到底有多少穴位有坐标，哪些相邻穴位无法正常连接。
 
-我们使用当前项目的 \`research/guanxue/catalog-candidate.json\`，审查的是**候选模型数据完整性**，不是经络理论或临床穴位位置是否已被证实。
+我们使用当前项目的 `research/guanxue/catalog-candidate.json`，审查的是**候选模型数据完整性**，不是经络理论或临床穴位位置是否已被证实。
 
 本轮在真实数据上运行检查，12条经脉标准编号总计 **309个穴位，当前128个有候选三维坐标（41.4%）**；相邻编号对中，57对两端有候选坐标、240对至少有一端缺坐标。即使两端都有坐标，也**不代表**穿过皮肤的连线有效，更不代表生理气行轨迹。
 
 ## 1. JSON：用字段记录结构化知识
 
-\`JSON\` 全称 JavaScript Object Notation；它擅长表达“一个穴位具有多个属性”的数据记录：
+`JSON` 全称 JavaScript Object Notation；它擅长表达“一个穴位具有多个属性”的数据记录：
 
-\`\`\`json
+```json
 {
   "code": "SP6",
   "name": "三阴交",
@@ -24,16 +24,16 @@
   "pos": [0.34, 1.2, 0.01],
   "reviewStatus": "candidate"
 }
-\`\`\`
+```
 
 字段含义：
-- \`code\`：国际通用穴位代码。SP6 是足太阴脾经的第6个编号。
-- \`name\`：穴位名称。
-- \`channel\`：经络代码。
-- \`order\`：在该经穴编号中的顺序。
-- \`modeled\`：本项目是否拥有候选三维位置。
-- \`pos\`：相对某个三维模型坐标系统的 \`[x, y, z]\`。
-- \`reviewStatus\`：资料审核状态；\`candidate\` 表示候选。
+- `code`：国际通用穴位代码。SP6 是足太阴脾经的第6个编号。
+- `name`：穴位名称。
+- `channel`：经络代码。
+- `order`：在该经穴编号中的顺序。
+- `modeled`：本项目是否拥有候选三维位置。
+- `pos`：相对某个三维模型坐标系统的 `[x, y, z]`。
+- `reviewStatus`：资料审核状态；`candidate` 表示候选。
 
 **注意：** 这组三维数字不是毫米，不可离开原模型直接拿去别的人体上使用，也不是人体内气行测量值。
 
@@ -43,15 +43,15 @@
 
 **审核的第一步不是画线，而是确认三个数合法：**
 
-\`\`\`javascript
+```javascript
 function isValidPos(pos) {
   return Array.isArray(pos)
       && pos.length === 3
       && pos.every(Number.isFinite);
 }
-\`\`\`
+```
 
-这里的 \`Number.isFinite\` 意思是数值必须有限，不能是 \`NaN\` 或无穷大。若位置数据异常，程序宁可不画，也不能任意填一处“看着差不多”的位置。
+这里的 `Number.isFinite` 意思是数值必须有限，不能是 `NaN` 或无穷大。若位置数据异常，程序宁可不画，也不能任意填一处“看着差不多”的位置。
 
 ## 3. 怎样发现经络断点？
 
@@ -65,7 +65,7 @@ function isValidPos(pos) {
 
 所以要严格检查两穴编号相差 1，而且两端有合法的候选三维坐标。
 
-源码：\`visual/route-audit.js\` 中的 \`analyzeMeridian(atlas, 'SP')\`。
+源码：`visual/route-audit.js` 中的 `analyzeMeridian(atlas, 'SP')`。
 
 从本轮真实脾经数据得到：应有21穴，9穴有候选坐标、12穴欠缺；5组相邻候选对、15组中断编号对。
 
@@ -85,16 +85,16 @@ function isValidPos(pos) {
 
 - 全部12条经脉都能统计；
 - 经络编号前后一致、缺失点不会被连起来；
-- 含 \`NaN\` 的坐标拒绝；
+- 含 `NaN` 的坐标拒绝；
 - 重复的穴位编号能被发现；
-- 缺少 \`SP4\` 时不能让两端自动补线；
+- 缺少 `SP4` 时不能让两端自动补线；
 - 不能声称任何候选经络已有完整的审校路径。
 
-同时把断点检查保存为 Node.js 自动测试：\`tests/route-audit.test.cjs\`。Node 测试文件已经写入仓库，后续还需在真实 CI/Node 环境确认运行日志。
+同时把断点检查保存为 Node.js 自动测试：`tests/route-audit.test.cjs`。Node 测试文件已经写入仓库，后续还需在真实 CI/Node 环境确认运行日志。
 
 ## 6. 自己动手小练习
 
-1. 为什么 \`pos:[1,2]\` 不能用于三维穴位坐标？
+1. 为什么 `pos:[1,2]` 不能用于三维穴位坐标？
 2. 为什么知道 SP6 和 SP8 的位置也不能直接认为它们之间的经络路径完整？
 3. 什么叫“数据覆盖率”，它和“人体实际定位准确率”有何区别？
 
@@ -108,10 +108,10 @@ function isValidPos(pos) {
 
 ## 本课可回溯材料
 
-- 源数据：\`research/guanxue/catalog-candidate.json\`
-- 功能源码：\`visual/route-audit.js\`
-- 测试源码：\`tests/route-audit.test.cjs\`
-- 全局课程目录：\`docs/learning/INDEX.md\`
-- 研发验收：\`docs/FUNCTIONAL_ROADMAP.md\`
+- 源数据：`research/guanxue/catalog-candidate.json`
+- 功能源码：`visual/route-audit.js`
+- 测试源码：`tests/route-audit.test.cjs`
+- 全局课程目录：`docs/learning/INDEX.md`
+- 研发验收：`docs/FUNCTIONAL_ROADMAP.md`
 
 **规则：课程正文必须能回到对应源码的具体版本，不覆盖旧课；未来发现错误，以增补修订记录纠正，保留历史。**
