@@ -31,7 +31,7 @@
 
 ## 三、本次 F02 数据检查结果
 
-数据基线：\`research/guanxue/catalog-candidate.json\`；来源记录 aicuc/3d-acupoint-atlas，候选数据非临床定位。
+数据基线：`research/guanxue/catalog-candidate.json`；来源记录 aicuc/3d-acupoint-atlas，候选数据非临床定位。
 
 - 十二经正经穴位理论编号合计：309；
 - 有合规候选三维坐标：128（41.4%）；
@@ -44,21 +44,21 @@
 
 ### 2026-12-13｜F03 几何功能推进
 
-- 新模块：\`visual/surface-path.js\`，采用纯 JS 实现局部三角面贴附、法线/跳面检查、局部路径弧长和光点位置插值。
+- 新模块：`visual/surface-path.js`，采用纯 JS 实现局部三角面贴附、法线/跳面检查、局部路径弧长和光点位置插值。
 - 采用旧版 MakeHuman 人体网格（13,524个顶点、27,036个三角面），核对现有12经候选点；114条双侧候选线段中102条通过当前几何初筛、12条拒绝。
 - 拒绝原因：10条端点法线相反、2条跨距过长。即使通过也只代表**局部几何候选**，不是完整经络、权威穴位定位或临床路径。
-- 快照报告：\`research/geometry-audit-20261213.json\`，记录来源文件 SHA、分经覆盖率及拒绝原因。
-- 单元/回归测试：\`tests/surface-path.test.cjs\`，覆盖弧长、贴体、非法坐标、重复编码和真实人体数据；代码文件已提交，Node 环境下的全量执行日志仍需取得。
+- 快照报告：`research/geometry-audit-20261213.json`，记录来源文件 SHA、分经覆盖率及拒绝原因。
+- 单元/回归测试：`tests/surface-path.test.cjs`，覆盖弧长、贴体、非法坐标、重复编码和真实人体数据；代码文件已提交，Node 环境下的全量执行日志仍需取得。
 - 通过本轮隔离执行环境做了11项数学/几何基础断言，并实跑真实人体数据审核。**当前尚未把新引擎接入 RC9.5 正式界面，也没有手机实测证据。**
-- 第3课：\`docs/learning/LESSON-003-surface-projection-arclength.md\`。
+- 第3课：`docs/learning/LESSON-003-surface-projection-arclength.md`。
 
 ## 四、统一数据口径
 
 ### 1. 三个概念不混同
 
-- \`clockTime\`：实际民用钟表时间，支持设备本地时区与手动选择。
-- \`traditionalMeridian\`：传统子午流注时辰配经的高亮结果。
-- \`lightPosition\`：仅表示选定演示路径的模型光点位置，不宣称实际人体气血所在穴位。
+- `clockTime`：实际民用钟表时间，支持设备本地时区与手动选择。
+- `traditionalMeridian`：传统子午流注时辰配经的高亮结果。
+- `lightPosition`：仅表示选定演示路径的模型光点位置，不宣称实际人体气血所在穴位。
 
 ### 2. 一昼夜理论总量只在知识层展示
 
@@ -66,7 +66,7 @@
 
 ### 3. 每条路径必须具有来源与审核状态
 
-建议字段：\`channelId\` / \`side\` / \`kind\` / \`sourceId\` / \`pointSequence\` / \`geometryStatus\` / \`reviewStatus\` / \`segmentLengths\`。
+建议字段：`channelId` / `side` / `kind` / `sourceId` / `pointSequence` / `geometryStatus` / `reviewStatus` / `segmentLengths`。
 
 任何分支或内行资料缺失时都应能显示“资料待补”，不能靠渲染器补作“确定经络”。
 
@@ -84,7 +84,7 @@
 
 ## 六、禁止范围
 
-- 不合并 \`main\`，不自行部署小程序生产环境；
+- 不合并 `main`，不自行部署小程序生产环境；
 - 不更改商城、订单、付款或用户真实数据；
 - 不用历史刺入深度直接指导用户自行针刺；
 - 不将传统文化理论说成现代医学已证实的流动定位。
