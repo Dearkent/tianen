@@ -77,3 +77,56 @@ test('HTML primary module parses; mobile UI tab script parses',()=>{
  const AsyncFunction=Object.getPrototypeOf(async function(){}).constructor;
  assert.doesNotThrow(()=>new AsyncFunction(b[1]));
 });
+
+/**
+ * RC9.7: semantic acceptance gates. Passing geometry projection alone does not
+ * imply a complete meridian, bilateral calibration, or physiological accuracy.
+ */
+test('RC9.7: twelve shichen rotate through distinct named meridians',()=>{
+ const order=['GB','LR','LU','LI','ST','SP','HT','SI','BL','KI','PC','TE'];
+ const atMinute=(m)=>order[Math.floor(((Math.floor(m/60)+1)%24)/2)];
+ assert.deepEqual([23,1,3,5,7,9,11,13,15,17,19,21].map(h=>atMinute(h*60)),order);
+ for(let i=0;i<24;i++)assert.equal(atMinute(i*60),atMinute(i*60+59));
+ assert.equal(new Set(Array.from({length:12},(_,i)=>atMinute(((23+i*2)%24)*60))).size,12);
+});
+test('RC9.7: audited fragments remain distinct chains per meridian and side',()=>{
+ const byRoute=new Map();
+ for(const f of bundle.fragments){
+  assert.ok(['positive-x','negative-x','midline'].includes(f.side));
+  const key=f.channel+':'+f.side;
+  if(!byRoute.has(key))byRoute.set(key,[]);
+  byRoute.get(key).push(f);
+ }
+ let discontinuities=0;
+ const gaps=[];
+ for(const [key,edges] of byRoute){
+  const seen=new Set(edges.map(e=>e.a+'>'+e.b));
+  assert.equal(seen.size,edges.length,'duplicate directed edge in '+key);
+  const incoming=new Map(),outgoing=new Map();
+  for(const e of edges){
+   assert.ok(!outgoing.has(e.a),'ambiguous successor '+key+':'+e.a);
+   assert.ok(!incoming.has(e.b),'ambiguous predecessor '+key+':'+e.b);
+   outgoing.set(e.a,e.b); incoming.set(e.b,e.a);
+  }
+  const heads=[...outgoing.keys()].filter(x=>!incoming.has(x));
+  const visited=new Set();
+  for(const head of heads){
+   let cur=head;
+   while(outgoing.has(cur)){
+    const next=outgoing.get(cur),edge=cur+'>'+next;
+    assert.ok(!visited.has(edge),'cycle in '+key);
+    visited.add(edge);cur=next;
+   }
+  }
+  assert.equal(visited.size,edges.length,'unreachable edges in '+key);
+  if(heads.length>1){discontinuities+=heads.length-1;gaps.push({key,chains:heads.length});}
+ }
+ assert.ok(discontinuities>0,'unexpected full chain: independently verify if data changes');
+ assert.ok(gaps.length>0,'missing links must remain explicit, never interpolate');
+});
+test('RC9.7: rejected segments never render as reviewed fragments',()=>{
+ const rejected=new Set(bundle.rejected.map(f=>[f.channel,f.a,f.b,f.side].join(':')));
+ for(const f of bundle.fragments)assert.ok(!rejected.has([f.channel,f.a,f.b,f.side].join(':')));
+ assert.equal(bundle.provenance.actualQiPosition,false);
+ assert.equal(bundle.provenance.medicalVerification,false);
+});
