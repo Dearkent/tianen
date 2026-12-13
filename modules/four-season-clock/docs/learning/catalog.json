@@ -127,6 +127,14 @@
       ],
       "prerequisites": [
         "FSC-L004"
+      ],
+      "errata": [
+        {
+          "date": "2026-12-13",
+          "path": "modules/four-season-clock/docs/learning/ERRATA-005-study-point-scope.md",
+          "snapshotSha": "639bae5c04d7dc714c8e39ac92a51a495cd10b31",
+          "reason": "Clinical study source restricted to specific studied point codes; mismatched inheritance rejected."
+        }
       ]
     }
   ],
