@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "project": "四时五季钟",
+  "researchVersion": "FSC-F03 / 2026-12-13",
+  "provenance": {
+    "originalModel": "MakeHuman hm08 adapted via aicuc/3d-acupoint-atlas, local guanxue human-model.js",
+    "meshSourceBlobSHA": "867cdb452685d115dc1de6a1d095e4abe24d0f53",
+    "geometryEngineBlobSHA": "52dd10924b983dc6ed45c95b2d3a2eab28365571",
+    "routeAuditBlobSHA": "cff06b3edf36ae61d95ecc81e15fd2ab12e0aea1",
+    "atlasBlobSHA": "2d9c429c68cdf4fc0fd28631e4510d72b39bc9ce",
+    "atlasUpstream": {
+      "repo": "aicuc/3d-acupoint-atlas",
+      "commit": "375692f800f6c32147ee02e67a78056493ea604e",
+      "blob": "8173676fb4ce1255353b473ae10d801c89bb9c37",
+      "version": "2.5.0",
+      "license": "MIT",
+      "path": "data/acupoint-atlas.json"
+    },
+    "sourceBranch": "feature/four-season-clock-f03-geometry-audit-20261213"
+  },
+  "mesh": {
+    "vertices": 13524,
+    "faces": 27036,
+    "degenerateFaces": 0
+  },
+  "atlas": {
+    "primaryMeridians": 12,
+    "expectedPoints": 309,
+    "candidateCoordinates": 128,
+    "missingCoordinates": 181,
+    "coordinateCoveragePercent": 41.4,
+    "adjacentPairsWithBothEndpoints": 57,
+    "adjacentPairsWithMissingEndpoints": 240
+  },
+  "surface": {
+    "attemptedSideSegments": 114,
+    "geometryCandidateFragments": 102,
+    "geometryRejectedFragments": 12,
+    "rejectionReasons": {
+      "opposing-anchor-normals": 10,
+      "long-chord": 2
+    },
+    "unit": "original model unit",
+    "entirePathReviewed": false,
+    "bodyDepthMapped": false,
+    "qiSpeedMeasured": false,
+    "anatomicallyApproved": false
+  },
+  "perMeridian": [
+    {
+      "code": "LU",
+      "totalPoints": 11,
+      "modeledPoints": 10,
+      "coordinateCoverage": 90.9,
+      "adjacentCandidatePairs": 8,
+      "attemptedSideSegments": 16,
+      "geometryCandidates": 14,
+      "geometryRejected": 2,
+      "notModeledPairs": 2
+    },
+    {
+      "code": "LI",
+      "totalPoints": 20,
+      "modeledPoints": 12,
+      "coordinateCoverage": 60,
+      "adjacentCandidatePairs": 8,
+      "attemptedSideSegments": 16,
+      "geometryCandidates": 12,
+      "geometryRejected": 4,
+      "notModeledPairs": 11
+    },
+    {
+      "code": "ST",
+      "totalPoints": 45,
+      "modeledPoints": 16,
+      "coordinateCoverage": 35.6,
+      "adjacentCandidatePairs": 7,
+      "attemptedSideSegments": 14,
+      "geometryCandidates": 12,
+      "geometryRejected": 2,
+      "notModeledPairs": 37
+    },
+    {
+      "code": "SP",
+      "totalPoints": 21,
+      "modeledPoints": 9,
+      "coordinateCoverage": 42.9,
+      "adjacentCandidatePairs": 5,
+      "attemptedSideSegments": 10,
+      "geometryCandidates": 10,
+      "geometryRejected": 0,
+      "notModeledPairs": 15
+    },
+    {
+      "code": "HT",
+      "totalPoints": 9,
+      "modeledPoints": 6,
+      "coordinateCoverage": 66.7,
+      "adjacentCandidatePairs": 2,
+      "attemptedSideSegments": 4,
+      "geometryCandidates": 4,
+      "geometryRejected": 0,
+      "notModeledPairs": 6
+    },
+    {
+      "code": "SI",
+      "totalPoints": 19,
+      "modeledPoints": 8,
+      "coordinateCoverage": 42.1,
+      "adjacentCandidatePairs": 2,
+      "attemptedSideSegments": 4,
+      "geometryCandidates": 4,
+      "geometryRejected": 0,
+      "notModeledPairs": 16
+    },
+    {
+      "code": "BL",
+      "totalPoints": 67,
+      "modeledPoints": 21,
+      "coordinateCoverage": 31.3,
+      "adjacentCandidatePairs": 6,
+      "attemptedSideSegments": 12,
+      "geometryCandidates": 12,
+      "geometryRejected": 0,
+      "notModeledPairs": 60
+    },
+    {
+      "code": "KI",
+      "totalPoints": 27,
+      "modeledPoints": 8,
+      "coordinateCoverage": 29.6,
+      "adjacentCandidatePairs": 3,
+      "attemptedSideSegments": 6,
+      "geometryCandidates": 6,
+      "geometryRejected": 0,
+      "notModeledPairs": 23
+    },
+    {
+      "code": "PC",
+      "totalPoints": 9,
+      "modeledPoints": 8,
+      "coordinateCoverage": 88.9,
+      "adjacentCandidatePairs": 6,
+      "attemptedSideSegments": 12,
+      "geometryCandidates": 10,
+      "geometryRejected": 2,
+      "notModeledPairs": 2
+    },
+    {
+      "code": "TE",
+      "totalPoints": 23,
+      "modeledPoints": 9,
+      "coordinateCoverage": 39.1,
+      "adjacentCandidatePairs": 3,
+      "attemptedSideSegments": 6,
+      "geometryCandidates": 6,
+      "geometryRejected": 0,
+      "notModeledPairs": 19
+    },
+    {
+      "code": "GB",
+      "totalPoints": 44,
+      "modeledPoints": 15,
+      "coordinateCoverage": 34.1,
+      "adjacentCandidatePairs": 5,
+      "attemptedSideSegments": 10,
+      "geometryCandidates": 10,
+      "geometryRejected": 0,
+      "notModeledPairs": 38
+    },
+    {
+      "code": "LR",
+      "totalPoints": 14,
+      "modeledPoints": 6,
+      "coordinateCoverage": 42.9,
+      "adjacentCandidatePairs": 2,
+      "attemptedSideSegments": 4,
+      "geometryCandidates": 2,
+      "geometryRejected": 2,
+      "notModeledPairs": 11
+    }
+  ],
+  "reviewNote": "This is a reproducible geometry-only candidate snapshot, not WHO point localization, clinical acupuncture guidance, or realtime location of qi. Candidate fragments do not make a complete meridian route.",
+  "technicalNote": "Local nearest-four-vertex triangle projection, surface-step continuity and normal checks. Can miss nonlocal nearest triangles and reject valid curved branches; full surface geodesic and anatomical review are future work."
+}
