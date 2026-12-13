@@ -8,7 +8,8 @@
 1. **[功能路线图和逐项验收门槛](docs/FUNCTIONAL_ROADMAP.md)**：明确当前完成、缺失及何时进入界面合成。
 2. **[永久学习目录](docs/learning/INDEX.md)**：每一课可回溯至固定 Git commit，旧版本不覆盖。
 3. **[机器可读课程目录](docs/learning/catalog.json)**：供将来小程序课程查询、版本导航。
-4. **[RC9.6 手机真实三维经络](web/rc96-mobile-surface-offline.html)**：使用已审查的局部贴体片段与按弧长的演示光流；真机验收待做。
+4. **[RC9.7 手机三维人体与穴位知识卡](web/rc97-mobile-pointcards-offline.html)**：脾经21穴标准位置查询与出处、有限临床研究和风险提示。
+   - [RC9.6 三维路径基线](web/rc96-mobile-surface-offline.html)：保留可回退版本。
    - [RC9.5 旧版基线](web/rc95-mobile-learning-offline.html)：用于回退对比。
 5. **[经络覆盖率审查模块](visual/route-audit.js)**：能核对 12 经穴位、缺失坐标、可候选相邻连线及断点。
 6. **[第2课：穴位 JSON 与经络断点](docs/learning/LESSON-002-acupoint-json-route-audit.md)**：学到哪里，归档到哪里。
@@ -17,6 +18,9 @@
 9. **[三维路径算法源码](visual/surface-path.js)** / **[算法回归测试](tests/surface-path.test.cjs)**。
 10. **[第4课：预计算、路径弧长与源码审查](docs/learning/LESSON-004-render-pipeline.md)**：学到的算法如何真正接入界面。
 11. **[RC9.6 几何数据](research/rc96-validated-fragments.json)** / **[集成回归测试](tests/rc96-surface-integration.test.cjs)**。
+12. **[第5课：穴位知识证据如何归档](docs/learning/LESSON-005-pointcards-evidence.md)**。
+13. **[脾经21穴知识库](knowledge/sp-point-cards.json)** / **[查询核心](knowledge/point-card-core.js)**。
+14. **[知识卡测试](tests/point-card.test.cjs)** / **[三维集成检查](tests/rc97-pointcard-integration.test.cjs)**。
 
 ## 当前研发真实数据
 
@@ -36,6 +40,8 @@ node --test modules/four-season-clock/tests/lesson-archive.test.cjs
 node --test modules/four-season-clock/tests/clock.test.cjs
 node --test modules/four-season-clock/tests/surface-path.test.cjs
 node --test modules/four-season-clock/tests/rc96-surface-integration.test.cjs
+node --test modules/four-season-clock/tests/point-card.test.cjs
+node --test modules/four-season-clock/tests/rc97-pointcard-integration.test.cjs
 ```
 
 以上为本地可复现的测试命令，**不代表已经在 GitHub CI 执行成功**。
