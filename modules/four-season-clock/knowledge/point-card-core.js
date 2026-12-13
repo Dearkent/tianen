@@ -23,7 +23,10 @@ function validatePointCards(registry,atlas){
   if(!Array.isArray(c.modernEvidence)||!Array.isArray(c.traditionalClaims)||!Array.isArray(c.safety))
     {errors.push('claims not split '+c.code);continue;}
   for(const claim of c.modernEvidence){
-   if(!registry.sources[claim.sourceId]||!allowed.has(claim.confidence)||!claim.scope||!claim.evidenceType||
+   const study=registry.sources[claim.sourceId];
+   if(!study||!['systematic-review','trial','meta-analysis'].includes(study.kind)||
+      !Array.isArray(study.pointCodes)||!study.pointCodes.includes(c.code)||
+      !allowed.has(claim.confidence)||!claim.scope||!claim.evidenceType||
       !claim.summary||!Array.isArray(claim.interventions)||claim.interventions.length===0)
       errors.push('unsupported evidence '+c.code);
   }
