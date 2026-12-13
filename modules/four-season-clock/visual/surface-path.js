@@ -115,6 +115,12 @@ const DEFAULTS=Object.freeze({maxAnchorSnap:.42,maxMidSnap:.15,maxWithinRegionCh
  maxStep:.105,minNormalDot:.12,maxArcChordRatio:2.1,stepLength:.065,maxSteps:42});
 function traceSurfaceSegment(mesh,anchorA,anchorB,opts={}){
   const conf={...DEFAULTS,...opts};
+  for(const field of ['maxAnchorSnap','maxMidSnap','maxWithinRegionChord','maxAcrossRegionChord','maxStep','maxArcChordRatio','stepLength']){
+    if(!Number.isFinite(conf[field])||conf[field]<=0)throw new RangeError('invalid path threshold: '+field);
+  }
+  if(!Number.isInteger(conf.maxSteps)||conf.maxSteps<5||conf.maxSteps>128||
+     !Number.isFinite(conf.minNormalDot)||conf.minNormalDot< -1||conf.minNormalDot>1)
+    throw new RangeError('invalid path sampler settings');
   if(!finite3(anchorA)||!finite3(anchorB))return {status:'rejected',reason:'invalid-anchor'};
   const chord=dist(anchorA,anchorB);
   if(chord<1e-6)return {status:'rejected',reason:'zero-chord'};
@@ -150,10 +156,18 @@ function traceSurfaceSegment(mesh,anchorA,anchorB,opts={}){
 function auditAtlasSurface(atlas,routeAudit,mesh){
   if(!atlas||!Array.isArray(atlas.points)||!routeAudit||!Array.isArray(routeAudit.channels))
     throw new TypeError('atlas and route audit report are required');
-  const byCode=new Map(atlas.points.map(p=>[p.code,p])),rows=[],counts={candidateFragments:0,rejectedFragments:0};
+  const byCode=new Map(),duplicateCodes=new Set(),rows=[],counts={candidateFragments:0,rejectedFragments:0};
+  for(const point of atlas.points){
+    if(byCode.has(point.code)){duplicateCodes.add(point.code);continue;}
+    byCode.set(point.code,point);
+  }
   for(const ch of routeAudit.channels){
     for(const [aCode,bCode] of ch.candidateAdjacentPairs){
       const a=byCode.get(aCode),b=byCode.get(bCode);
+      if(duplicateCodes.has(aCode)||duplicateCodes.has(bCode)){
+        rows.push({channel:ch.channel,a:aCode,b:bCode,side:'unknown',status:'rejected',reason:'ambiguous-duplicate-code'});
+        counts.rejectedFragments++;continue;
+      }
       if(!a||!b||a.channel!==b.channel||b.order!==a.order+1)throw new Error('invalid candidate topology');
       if(a.bilateral!==b.bilateral){rows.push({channel:ch.channel,a:aCode,b:bCode,side:'unknown',status:'rejected',reason:'side-mismatch'});counts.rejectedFragments++;continue;}
       const sides=a.bilateral?[-1,1]:[1];
