@@ -11,24 +11,28 @@
 4. **[RC9.5 手机三维预览](web/rc95-mobile-learning-offline.html)**：旧版真实人体网格+移动端分区；浏览器真实验收仍待做。
 5. **[经络覆盖率审查模块](visual/route-audit.js)**：能核对 12 经穴位、缺失坐标、可候选相邻连线及断点。
 6. **[第2课：穴位 JSON 与经络断点](docs/learning/LESSON-002-acupoint-json-route-audit.md)**：学到哪里，归档到哪里。
+7. **[第3课：三维网格、法线与光点弧长](docs/learning/LESSON-003-surface-projection-arclength.md)**：本轮真实人体模型路径校验。
+8. **[人体几何审查报告](research/geometry-audit-20261213.json)**：102条双侧局部候选片段通过几何筛查、12条拒绝。
+9. **[三维路径算法源码](visual/surface-path.js)** / **[算法回归测试](tests/surface-path.test.cjs)**。
 
 ## 当前研发真实数据
 
-来自现有 \`research/guanxue/catalog-candidate.json\` 的审查：
+来自现有 `research/guanxue/catalog-candidate.json` 的审查：
 - 十二经穴位编号共 309，候选三维坐标已有 128（41.4%），尚缺 181；
 - 两端有候选坐标的相邻编号对 57，至少一端缺坐标的相邻对 240；
 - **这不是人体路线几何验收**，不得将相邻编号对直接判为真实连续经络；
 - 完成准确的三维经络路线、逐穴知识卡和深浅分层前，不应宣称已实现精确到当前穴位的气行定位。
 
-本轮已在代码执行环境使用项目真实数据验证 35 项逻辑断言；对应 Node 测试文件已写入仓库，尚未取得完整 CI/真实手机验收证据。
+前一轮 F02 完成35项数据逻辑断言，本轮 F03 在代码执行环境完成11项几何基础断言，并使用真实人体网格审核114条双侧候选片段（102条候选、12条拒绝）。对应 Node 测试已写入仓库，尚未取得完整 CI/真实手机验收证据。
 
 ## 本次研发测试
 
-\`\`\`bash
+```bash
 node --test modules/four-season-clock/tests/route-audit.test.cjs
 node --test modules/four-season-clock/tests/lesson-archive.test.cjs
 node --test modules/four-season-clock/tests/clock.test.cjs
-\`\`\`
+node --test modules/four-season-clock/tests/surface-path.test.cjs
+```
 
 以上为本地可复现的测试命令，**不代表已经在 GitHub CI 执行成功**。
 
