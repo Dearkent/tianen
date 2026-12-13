@@ -8,12 +8,15 @@
 1. **[功能路线图和逐项验收门槛](docs/FUNCTIONAL_ROADMAP.md)**：明确当前完成、缺失及何时进入界面合成。
 2. **[永久学习目录](docs/learning/INDEX.md)**：每一课可回溯至固定 Git commit，旧版本不覆盖。
 3. **[机器可读课程目录](docs/learning/catalog.json)**：供将来小程序课程查询、版本导航。
-4. **[RC9.5 手机三维预览](web/rc95-mobile-learning-offline.html)**：旧版真实人体网格+移动端分区；浏览器真实验收仍待做。
+4. **[RC9.6 手机真实三维经络](web/rc96-mobile-surface-offline.html)**：使用已审查的局部贴体片段与按弧长的演示光流；真机验收待做。
+   - [RC9.5 旧版基线](web/rc95-mobile-learning-offline.html)：用于回退对比。
 5. **[经络覆盖率审查模块](visual/route-audit.js)**：能核对 12 经穴位、缺失坐标、可候选相邻连线及断点。
 6. **[第2课：穴位 JSON 与经络断点](docs/learning/LESSON-002-acupoint-json-route-audit.md)**：学到哪里，归档到哪里。
 7. **[第3课：三维网格、法线与光点弧长](docs/learning/LESSON-003-surface-projection-arclength.md)**：本轮真实人体模型路径校验。
 8. **[人体几何审查报告](research/geometry-audit-20261213.json)**：102条双侧局部候选片段通过几何筛查、12条拒绝。
 9. **[三维路径算法源码](visual/surface-path.js)** / **[算法回归测试](tests/surface-path.test.cjs)**。
+10. **[第4课：预计算、路径弧长与源码审查](docs/learning/LESSON-004-render-pipeline.md)**：学到的算法如何真正接入界面。
+11. **[RC9.6 几何数据](research/rc96-validated-fragments.json)** / **[集成回归测试](tests/rc96-surface-integration.test.cjs)**。
 
 ## 当前研发真实数据
 
@@ -23,7 +26,7 @@
 - **这不是人体路线几何验收**，不得将相邻编号对直接判为真实连续经络；
 - 完成准确的三维经络路线、逐穴知识卡和深浅分层前，不应宣称已实现精确到当前穴位的气行定位。
 
-前一轮 F02 完成35项数据逻辑断言，本轮 F03 在代码执行环境完成11项几何基础断言，并使用真实人体网格审核114条双侧候选片段（102条候选、12条拒绝）。对应 Node 测试已写入仓库，尚未取得完整 CI/真实手机验收证据。
+前一轮 F02 完成35项数据逻辑断言，本轮 F03 在代码执行环境完成11项几何基础断言，并使用真实人体网格审核114条双侧候选片段（102条候选、12条拒绝）。RC9.6 进一步将102条局部候选片段接入真实三维 HTML 并完成静态解析/快照对照。对应 Node 测试已写入仓库，尚未取得完整 CI/真实手机验收证据。
 
 ## 本次研发测试
 
@@ -32,6 +35,7 @@ node --test modules/four-season-clock/tests/route-audit.test.cjs
 node --test modules/four-season-clock/tests/lesson-archive.test.cjs
 node --test modules/four-season-clock/tests/clock.test.cjs
 node --test modules/four-season-clock/tests/surface-path.test.cjs
+node --test modules/four-season-clock/tests/rc96-surface-integration.test.cjs
 ```
 
 以上为本地可复现的测试命令，**不代表已经在 GitHub CI 执行成功**。
