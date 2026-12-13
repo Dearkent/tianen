@@ -12,6 +12,7 @@
 | **FSC-L001** | 手机 UI、HTML/CSS/JS、文件格式与代码审查 | RC9.5 / 移动端分区 | [第1课原文（固定 commit）](https://github.com/Dearkent/tianen/blob/4bdfc957ed1662ce088c1ed2d323bcc4a48fa972/modules/four-season-clock/docs/rc95-mobile-ui-lesson-01.md) | [RC9.5 HTML](https://github.com/Dearkent/tianen/blob/4bdfc957ed1662ce088c1ed2d323bcc4a48fa972/modules/four-season-clock/web/rc95-mobile-learning-offline.html) |
 | **FSC-L002** | 穴位 JSON、三维坐标、经络缺口与断点审查 | FSC-F02 / route audit | [第2课原文（固定 commit）](https://github.com/Dearkent/tianen/blob/d606b8a9b3c7ba1baf4d59bfe6df8bfb53fa4dad/modules/four-season-clock/docs/learning/LESSON-002-acupoint-json-route-audit.md) | [route-audit.js](https://github.com/Dearkent/tianen/blob/d606b8a9b3c7ba1baf4d59bfe6df8bfb53fa4dad/modules/four-season-clock/visual/route-audit.js) |
 
+| **FSC-L003** | 三维人体网格、三角面贴附、法线审查与光点弧长 | FSC-F03 / surface audit | [第3课原文（固定 commit）](https://github.com/Dearkent/tianen/blob/33377fc0de1b775ca3eaced1ce829b5ed37f6124/modules/four-season-clock/docs/learning/LESSON-003-surface-projection-arclength.md) | [surface-path.js](https://github.com/Dearkent/tianen/blob/33377fc0de1b775ca3eaced1ce829b5ed37f6124/modules/four-season-clock/visual/surface-path.js) |
 > 注意：第1课的 RC9.5 HTML 源码在其首次提交 \`7d462638df2409c90be9b23fe75c9c4eb5694270\` 中创建，以上链接指向创建第1课时的 \`4bdfc957…\` 快照，其内容相同；第2课的审查模块创建于 \`e8b27ba9c45d899ea4a47f0fc9e4dd34f6b1815a\`。
 
 ## 正在做什么
@@ -20,12 +21,14 @@
 - [功能路线图与验收门槛](../FUNCTIONAL_ROADMAP.md)
 - [第1课（当前分支副本）](../rc95-mobile-ui-lesson-01.md)
 - [第2课（当前分支副本）](LESSON-002-acupoint-json-route-audit.md)
+- [第3课（当前分支副本）](LESSON-003-surface-projection-arclength.md)
+- [真实人体几何审查报告](../../research/geometry-audit-20261213.json)
 - [经络数据审查源码](../../visual/route-audit.js)
 - [经络数据审查测试](../../tests/route-audit.test.cjs)
 
 ## 后续课程安排（未完成，不可提前标记已学习）
 
-- FSC-L003：经络点如何贴在真人三维皮肤上（最近三角形投影、左右侧与表面曲线）。
+- FSC-L003：已归档——三角面局部投影、表面法线与弧长；**模型解剖左右侧与完整经络仍待校验**。
 - FSC-L004：穴位知识结构、标准出处、传统主治与现代证据。
 - FSC-L005：时钟如何驱动三维人体：统一时间状态与路径弧长动画。
 - FSC-L006：模型分层：皮、筋、骨与古籍针刺深浅的区别。
