@@ -58,6 +58,10 @@ test('schema rejects duplicate points, misplaced source or unsupported evidence'
  assert.ok(cards.validatePointCards(wrongSource,atlas).some(x=>x.includes('location without verified reference')));
  const badStudy=JSON.parse(JSON.stringify(data));badStudy.cards[0].modernEvidence.push({scope:'all conditions',summary:'anything',interventions:['acupuncture'],confidence:'proven',sourceId:'not-found'});
  assert.ok(cards.validatePointCards(badStudy,atlas).some(x=>x.includes('unsupported evidence')));
+ const wrongPoint=JSON.parse(JSON.stringify(data));
+ const sp6=wrongPoint.cards.find(x=>x.code==='SP6');
+ wrongPoint.cards.find(x=>x.code==='SP9').modernEvidence.push(JSON.parse(JSON.stringify(sp6.modernEvidence[0])));
+ assert.ok(cards.validatePointCards(wrongPoint,atlas).some(x=>x.includes('unsupported evidence SP9')),'SP6-only evidence improperly reused on SP9');
 });
 test('card queries never mutate shared source records',()=>{
  const before=JSON.stringify(data);
