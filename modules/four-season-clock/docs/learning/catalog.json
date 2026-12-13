@@ -50,14 +50,35 @@
       "prerequisites": [
         "FSC-L001"
       ]
+    },
+    {
+      "id": "FSC-L003",
+      "title": "三维贴体投影、表面法线与光点弧长",
+      "status": "archived",
+      "date": "2026-12-13",
+      "version": "FSC-F03",
+      "task": "surface-geometry-audit",
+      "path": "modules/four-season-clock/docs/learning/LESSON-003-surface-projection-arclength.md",
+      "snapshotSha": "33377fc0de1b775ca3eaced1ce829b5ed37f6124",
+      "relatedCode": [
+        "modules/four-season-clock/visual/surface-path.js",
+        "modules/four-season-clock/tests/surface-path.test.cjs",
+        "modules/four-season-clock/research/geometry-audit-20261213.json"
+      ],
+      "topics": [
+        "3d-mesh",
+        "projection",
+        "triangle",
+        "normal",
+        "arc-length",
+        "code-review"
+      ],
+      "prerequisites": [
+        "FSC-L002"
+      ]
     }
   ],
   "proposed": [
-    {
-      "id": "FSC-L003",
-      "topic": "三维经络贴体投影与弧长",
-      "status": "planned"
-    },
     {
       "id": "FSC-L004",
       "topic": "穴位证据与知识卡",
