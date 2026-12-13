@@ -76,17 +76,42 @@
       "prerequisites": [
         "FSC-L002"
       ]
+    },
+    {
+      "id": "FSC-L004",
+      "title": "预计算三维路径、弧长动画和源码版本校验",
+      "status": "archived",
+      "date": "2026-12-13",
+      "version": "RC9.6",
+      "task": "surface-integration",
+      "path": "modules/four-season-clock/docs/learning/LESSON-004-render-pipeline.md",
+      "snapshotSha": "da775055f65892676cd8427c6d3abd114880b940",
+      "relatedCode": [
+        "modules/four-season-clock/web/rc96-mobile-surface-offline.html",
+        "modules/four-season-clock/research/rc96-validated-fragments.json",
+        "modules/four-season-clock/tests/rc96-surface-integration.test.cjs"
+      ],
+      "topics": [
+        "precomputation",
+        "3D-rendering",
+        "arc-length",
+        "binary-search",
+        "traceability"
+      ],
+      "prerequisites": [
+        "FSC-L003"
+      ]
     }
   ],
   "proposed": [
     {
-      "id": "FSC-L004",
-      "topic": "穴位证据与知识卡",
+      "id": "FSC-L005",
+      "topic": "穴位知识卡结构、标准出处、传统作用与证据级别",
       "status": "planned"
     },
     {
-      "id": "FSC-L005",
-      "topic": "时钟驱动三维流光",
+      "id": "FSC-L006",
+      "topic": "时钟与经络统一状态、三维联动和多端验收",
       "status": "planned"
     }
   ]
