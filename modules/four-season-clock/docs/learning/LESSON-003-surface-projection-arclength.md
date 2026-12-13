@@ -1,7 +1,7 @@
 # FSC-L003｜穴位如何贴到三维人体：三角网格、法线和弧长
 
 > 课程归档日期：2026-12-13；关联任务：FSC-F03 几何基线、FSC-F04 局部路线校验、FSC-F05 弧长接口。  
-> 实际源码：\`visual/surface-path.js\`；测试：\`tests/surface-path.test.cjs\`；真实数据审查：\`research/geometry-audit-20261213.json\`。  
+> 实际源码：`visual/surface-path.js`；测试：`tests/surface-path.test.cjs`；真实数据审查：`research/geometry-audit-20261213.json`。  
 > 课程状态：**已归档；仅代表算法和研究数据已写入，未代表全身完整经络或真机验收。**
 
 ## 今天我们真正做了什么？
@@ -18,7 +18,7 @@
 
 ### 1. 顶点 Vertex
 
-一个位置用 \`[x, y, z]\` 表示。本次使用的 MakeHuman 来源模型，共 **13,524 个顶点**。坐标是在该模型内部的单位，不代表毫米、寸或经络测量距离。
+一个位置用 `[x, y, z]` 表示。本次使用的 MakeHuman 来源模型，共 **13,524 个顶点**。坐标是在该模型内部的单位，不代表毫米、寸或经络测量距离。
 
 ### 2. 三角面 Triangle
 
@@ -34,7 +34,7 @@
 
 操作过程：
 
-1. 从穴位 JSON 取出 \`pos: [x,y,z]\`。
+1. 从穴位 JSON 取出 `pos: [x,y,z]`。
 2. 找到距离这个点较近的多个网格顶点。
 3. 查这些顶点所属的三角面。
 4. 计算候选点到每个三角面的最近点。
@@ -42,12 +42,12 @@
 
 核心函数：
 
-\`\`\`js
+```js
 const projection = surfacePoint(mesh, [x, y, z]);
 if (projection.distance > maxDistance) {
   // 不画假穴位；标记为「贴体距离超限」
 }
-\`\`\`
+```
 
 **代码审查提醒**：这是“局部投影”，不是全局精确最近三角面算法。模型中两条肢体靠得很近时，仍可能匹配错误，后续要加入身体部位分区、左右侧验证或空间索引，以及人工审校。
 
@@ -61,9 +61,9 @@ if (projection.distance > maxDistance) {
 
 一旦任何检查失败，就返回类似这样的结果：
 
-\`\`\`js
+```js
 { status: "rejected", reason: "opposing-anchor-normals" }
-\`\`\`
+```
 
 这比为了画面漂亮直接跨过去更可靠。原始的旧版本只能独立保存片段；新模块将“拒绝原因”整理为可审计的数据。
 
@@ -71,13 +71,13 @@ if (projection.distance > maxDistance) {
 
 先看一个简化的折线路径：
 
-\`\`\`text
+```text
 A(0,0,0) --1个单位-- B(1,0,0)
                         |
                         | 3个单位
                         |
                         C(1,3,0)
-\`\`\`
+```
 
 A→B 长1，B→C长3，完整曲线长度为4。
 
@@ -85,16 +85,16 @@ A→B 长1，B→C长3，完整曲线长度为4。
 
 本轮新增：
 
-\`\`\`js
+```js
 const lengths = arcLengths(points);
 const halfway = sampleArc(points, 0.5);
-\`\`\`
+```
 
 函数只对经过几何审查、连续有效的局部路径进行计算；没有完整经络数据时，**不能用这一功能推断当刻真实气行到哪个穴位**。
 
 ## 五、真实人体数据审查报告
 
-来源：\`research/guanxue/catalog-candidate.json\`，已经在仓库中保存对应上游出处。
+来源：`research/guanxue/catalog-candidate.json`，已经在仓库中保存对应上游出处。
 
 | 项目 | 本轮计算 |
 |---|---:|
@@ -119,17 +119,17 @@ const halfway = sampleArc(points, 0.5);
 | 线段阈值非法或无限大 | 参数校验，拒绝零步长等设置 | 代码已修正 |
 | 坐标跨肢体错误 | 检查贴体距离、法线与跳点 | 候选筛查 |
 | 只有穴位没有经络分支 | 不补画任何缺失段 | 保持隔离 |
-| 正负 X 未校准解剖左右 | 使用 \`positive-x\` / \`negative-x\` 字段，不擅自命名左右 | 待模型注册 |
-| 曲线长度单位并非厘米 | 标记 \`model-unit\` | 已处理 |
+| 正负 X 未校准解剖左右 | 使用 `positive-x` / `negative-x` 字段，不擅自命名左右 | 待模型注册 |
+| 曲线长度单位并非厘米 | 标记 `model-unit` | 已处理 |
 | 局部最近面算法不够精确 | 记录限制，后续升级空间索引/部位锚定 | 未完成 |
 | 真实 iPhone/Android WebGL 性能 | 不宣称完成；待浏览器实测 | 未完成 |
 
 ## 七、自己动手检验
 
-1. 打开本课相关的 \`surface-path.js\`，找出 \`surfacePoint\`、\`traceSurfaceSegment\`、\`arcLengths\`、\`sampleArc\`。
-2. 观察 \`sampleArc\` 为什么需要先把每段长度相加。
-3. 在 \`tests/surface-path.test.cjs\` 查看故意输入 \`NaN\`、离体点、重复编码的情况。
-4. 阅读 JSON 研究报告里每条经络的 \`geometryCandidates\` 和 \`geometryRejected\`，不要把总数直接理解成“临床可靠”。
+1. 打开本课相关的 `surface-path.js`，找出 `surfacePoint`、`traceSurfaceSegment`、`arcLengths`、`sampleArc`。
+2. 观察 `sampleArc` 为什么需要先把每段长度相加。
+3. 在 `tests/surface-path.test.cjs` 查看故意输入 `NaN`、离体点、重复编码的情况。
+4. 阅读 JSON 研究报告里每条经络的 `geometryCandidates` 和 `geometryRejected`，不要把总数直接理解成“临床可靠”。
 
 ### 本课小测验
 
@@ -148,4 +148,4 @@ const halfway = sampleArc(points, 0.5);
 - 后续几何工作：模型解剖方向注册、三维网格空间索引、人体分区、曲线审核。
 - 时钟与人体融合门槛不变：**功能优先，完成经络数据及实时切换稳定性后，最后统一优化 UI**。
 
-课程的文件本身与固定 commit SHA 会写进 \`docs/learning/INDEX.md\` 与 \`catalog.json\`。历史课程不覆盖，勘误另记。
+课程的文件本身与固定 commit SHA 会写进 `docs/learning/INDEX.md` 与 `catalog.json`。历史课程不覆盖，勘误另记。
