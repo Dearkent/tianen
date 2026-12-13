@@ -9,10 +9,10 @@
 
 | 课程 | 主题 | 关联版本/任务 | 历史课程原文 | 实际代码 |
 |---|---|---|---|---|
-| **FSC-L001** | 手机 UI、HTML/CSS/JS、文件格式与代码审查 | RC9.5 / 移动端分区 | [第1课原文（固定 commit）](https://github.com/Dearkent/tianen/blob/4bdfc957ed1662ce088c1ed2d323bcc4a48fa972/modules/four-season-clock/docs/rc95-mobile-ui-lesson-01.md) | [RC9.5 HTML](https://github.com/Dearkent/tianen/blob/4bdfc957ed1662ce088c1ed2d323bcc4a48fa972/modules/four-season-clock/web/rc95-mobile-learning-offline.html) |
-| **FSC-L002** | 穴位 JSON、三维坐标、经络缺口与断点审查 | FSC-F02 / route audit | [第2课原文（固定 commit）](https://github.com/Dearkent/tianen/blob/d606b8a9b3c7ba1baf4d59bfe6df8bfb53fa4dad/modules/four-season-clock/docs/learning/LESSON-002-acupoint-json-route-audit.md) | [route-audit.js](https://github.com/Dearkent/tianen/blob/d606b8a9b3c7ba1baf4d59bfe6df8bfb53fa4dad/modules/four-season-clock/visual/route-audit.js) |
+| **FSC-L001** | 手机 UI、HTML/CSS/JS、文件格式与代码审查 | RC9.5 / 移动端分区 | [第1课原文（固定 commit）](https://github.com/Dearkent/tianen/blob/1af5e8ce5e0a5edeea7c099e9eaaea872f37ae5b/modules/four-season-clock/docs/rc95-mobile-ui-lesson-01.md) | [RC9.5 HTML](https://github.com/Dearkent/tianen/blob/1af5e8ce5e0a5edeea7c099e9eaaea872f37ae5b/modules/four-season-clock/web/rc95-mobile-learning-offline.html) |
+| **FSC-L002** | 穴位 JSON、三维坐标、经络缺口与断点审查 | FSC-F02 / route audit | [第2课原文（固定 commit）](https://github.com/Dearkent/tianen/blob/236a4a21b5fedfe6686d99cc547e2bab334ca46d/modules/four-season-clock/docs/learning/LESSON-002-acupoint-json-route-audit.md) | [route-audit.js](https://github.com/Dearkent/tianen/blob/236a4a21b5fedfe6686d99cc547e2bab334ca46d/modules/four-season-clock/visual/route-audit.js) |
 
-| **FSC-L003** | 三维人体网格、三角面贴附、法线审查与光点弧长 | FSC-F03 / surface audit | [第3课原文（固定 commit）](https://github.com/Dearkent/tianen/blob/33377fc0de1b775ca3eaced1ce829b5ed37f6124/modules/four-season-clock/docs/learning/LESSON-003-surface-projection-arclength.md) | [surface-path.js](https://github.com/Dearkent/tianen/blob/33377fc0de1b775ca3eaced1ce829b5ed37f6124/modules/four-season-clock/visual/surface-path.js) |
+| **FSC-L003** | 三维人体网格、三角面贴附、法线审查与光点弧长 | FSC-F03 / surface audit | [第3课原文（固定 commit）](https://github.com/Dearkent/tianen/blob/72702a854f41f430824d7c0efbe77cd82922c5f4/modules/four-season-clock/docs/learning/LESSON-003-surface-projection-arclength.md) | [surface-path.js](https://github.com/Dearkent/tianen/blob/72702a854f41f430824d7c0efbe77cd82922c5f4/modules/four-season-clock/visual/surface-path.js) |
 > 注意：第1课的 RC9.5 HTML 源码在其首次提交 `7d462638df2409c90be9b23fe75c9c4eb5694270` 中创建，以上链接指向创建第1课时的 `4bdfc957…` 快照，其内容相同；第2课的审查模块创建于 `e8b27ba9c45d899ea4a47f0fc9e4dd34f6b1815a`。
 
 ## 正在做什么
@@ -64,4 +64,4 @@
 
 | 日期 | 课程 | 勘误内容 | 修订链接 |
 |---|---|---|---|
-| 2026-12-13 | — | 首次建立目录，暂无勘误 | — |
+| 2026-12-13 | FSC-L001/L002/L003 | 课程 Markdown 代码围栏与行内代码标记误加转义字符，已修复并更新冻结版本链接；不影响功能源码和经络数据。 | [格式校正记录](https://github.com/Dearkent/tianen/blob/72702a854f41f430824d7c0efbe77cd82922c5f4/modules/four-season-clock/docs/learning/LESSON-003-surface-projection-arclength.md) |
