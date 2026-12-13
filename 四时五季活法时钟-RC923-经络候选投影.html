@@ -8922,17 +8922,17 @@ const routeGlowContainer=elt("g",{"aria-label":"体表候选线段（不含缺�
 function refreshCandidateVisual(index){
  routeGlowContainer.replaceChildren();
  const tracks=candidateTracks(index,bodyView);
- const d=tracks.map(pathFromChain).join(" ");
- flowGlow.setAttribute("d",d);
- flowGlow.style.display=d?"":"none";
  const longest=chooseLongest(tracks);
- motionTrack.setAttribute("d",longest?pathFromChain(longest):"");
+ const highlight=longest?pathFromChain(longest):"";
+ flowGlow.setAttribute("d",highlight);
+ flowGlow.style.display=highlight?"":"none";
+ motionTrack.setAttribute("d",highlight);
  movingDot.style.display=longest?"":"none";movingHalo.style.display=longest?"":"none";
  const count=(meridianAtlas[meridianCodes[index]]||[]).filter(p=>viewCandidate(p,bodyView)).length;
  const notice=$("bodyEvidenceNote");notice.textContent=bodyView==="front"?"正面投影":"背面投影";
- $("bodyCandidateCount").textContent="候选点 "+count+" · 可见连线段 "+tracks.length+" 组";
+ $("bodyCandidateCount").textContent="候选点 "+count+" · 局部连线 "+tracks.length+" 组"+(longest?"":" · 该侧暂缺可用连续段");
  for(const track of tracks){
-  const path=elt("path",{d:pathFromChain(track),fill:"none",stroke:lineColors[bodyView],"stroke-width":1.2,"stroke-opacity":".13"});
+  const path=elt("path",{d:pathFromChain(track),fill:"none",stroke:lineColors[bodyView],"stroke-width":1.2,"stroke-opacity":".18","stroke-dasharray":"2 2"});
   routeGlowContainer.appendChild(path);
   for(const p of track){
    routeGlowContainer.appendChild(elt("circle",{cx:p.x,cy:p.y,r:1.2,fill:"#c5e0d7","fill-opacity":".26"}));
