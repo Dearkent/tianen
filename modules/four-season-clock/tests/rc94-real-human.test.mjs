@@ -6,7 +6,7 @@ const body='RC9.4 restores MakeHuman mesh, not SVG stick figure';
 test(body,()=>{
   for(const t of ['const threeSource=','const humanSource=','const atlas=','const mesh=createHuman()','new OrbitControls(','closestPointToPoint(']) assert.ok(html.includes(t),t);
   assert.ok(html.length>1800000,'self-contained bundle contains embedded renderer and model');
-  assert.doesNotMatch(html,/await fetch\\s*\\(/);
+  assert.doesNotMatch(html,/await fetch\s*\(/);
   assert.doesNotMatch(html,/<script[^>]*src=["']https?:/);
 });
 test('manual shichen UI, daily total and classical depth are present',()=>{
