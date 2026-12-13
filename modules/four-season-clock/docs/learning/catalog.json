@@ -12,7 +12,7 @@
       "version": "RC9.5",
       "task": "mobile-ui",
       "path": "modules/four-season-clock/docs/rc95-mobile-ui-lesson-01.md",
-      "snapshotSha": "4bdfc957ed1662ce088c1ed2d323bcc4a48fa972",
+      "snapshotSha": "1af5e8ce5e0a5edeea7c099e9eaaea872f37ae5b",
       "relatedCode": [
         "modules/four-season-clock/web/rc95-mobile-learning-offline.html",
         "modules/four-season-clock/tests/rc95-mobile-learning.test.mjs"
@@ -35,7 +35,7 @@
       "version": "FSC-F02",
       "task": "route-coverage-audit",
       "path": "modules/four-season-clock/docs/learning/LESSON-002-acupoint-json-route-audit.md",
-      "snapshotSha": "d606b8a9b3c7ba1baf4d59bfe6df8bfb53fa4dad",
+      "snapshotSha": "236a4a21b5fedfe6686d99cc547e2bab334ca46d",
       "relatedCode": [
         "modules/four-season-clock/visual/route-audit.js",
         "modules/four-season-clock/tests/route-audit.test.cjs"
@@ -59,7 +59,7 @@
       "version": "FSC-F03",
       "task": "surface-geometry-audit",
       "path": "modules/four-season-clock/docs/learning/LESSON-003-surface-projection-arclength.md",
-      "snapshotSha": "33377fc0de1b775ca3eaced1ce829b5ed37f6124",
+      "snapshotSha": "72702a854f41f430824d7c0efbe77cd82922c5f4",
       "relatedCode": [
         "modules/four-season-clock/visual/surface-path.js",
         "modules/four-season-clock/tests/surface-path.test.cjs",
