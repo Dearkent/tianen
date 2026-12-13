@@ -8849,7 +8849,7 @@ for(let i=0;i<12;i++){
  const t=xy(a+15,162);hourLayer.appendChild(elt("text",{x:t[0],y:t[1]+5,"text-anchor":"middle",fill:"#ebedd4","font-size":17,"pointer-events":"none"},channels[i][0]));
  const q=elt("path",{d:ringPath(a,b,141,113),fill:i%2?"#163740":"#1c4248",stroke:"#aec6a6","stroke-opacity":".25",class:"sector",role:"button",tabindex:0,"aria-label":"查看"+months[i][1]+" · 建"+months[i][0]});
  q.addEventListener("click",()=>{const event=solarEvents(dateValue.getFullYear()).find(e=>e.name===JIE_BOUNDS[i]);if(!event)return;dateValue=new Date(event.instant.getTime()+60000);minute=dateValue.getHours()*60+dateValue.getMinutes();manual=true;selectedTab="month";render()});q.addEventListener("keydown",e=>{if(e.key==="Enter"){q.click()}});
- monthLayer.appendChild(q);monthPaths.push(q);const v=xy(a+15,128);monthLayer.appendChild(elt("text",{x:v[0],y:v[1]+4,fill:"#c8dbc1","text-anchor":"middle","font-size":10,"pointer-events":"none"},months[i][1]));
+ monthLayer.appendChild(q);monthPaths.push(q);const v=xy(a+15,128);monthLayer.appendChild(elt("text",{x:v[0],y:v[1]+4,fill:"#c8dbc1","text-anchor":"middle","font-size":10,"pointer-events":"none"},months[i][0]+"月"));
 }
 wrap.appendChild(yearNeedle);wrap.appendChild(dayNeedle);wrap.appendChild(centerLayer);centerLayer.appendChild(elt("circle",{cx:210,cy:210,r:110,fill:"#0b2530",stroke:"#aec6a6","stroke-opacity":".5"}));
 const center=elt("g",{class:"centerText"});
@@ -8873,7 +8873,7 @@ function makeMeridianCycle(){
  const defs=elt("defs"),marker=elt("marker",{id:"flowArrow",markerWidth:7,markerHeight:7,refX:6,refY:3,orient:"auto",markerUnits:"userSpaceOnUse"});
  marker.appendChild(elt("path",{d:"M0 0 L6 3 L0 6",fill:"none",stroke:"#c6b581","stroke-width":1.4}));defs.appendChild(marker);flowSvg.appendChild(defs);
  flowSvg.appendChild(elt("circle",{cx:210,cy:210,r:169,fill:"none",stroke:"#668d80","stroke-opacity":".22","stroke-width":1}));
- for(let n=0;n<12;n++){const a=flowCoord(n,142),b=flowCoord((n+1)%12,142);flowSvg.appendChild(elt("path",{d:"M"+a.join(" ")+" Q210 210 "+b.join(" "),fill:"none",stroke:"#b8a779","stroke-opacity":".37","stroke-width":1.4,"marker-end":"url(#flowArrow)"}))}
+ for(let n=0;n<12;n++){const a=flowCoord(n,142),b=flowCoord((n+1)%12,142);flowSvg.appendChild(elt("path",{d:"M"+a.join(" ")+" A142 142 0 0 1 "+b.join(" "),fill:"none",stroke:"#b8a779","stroke-opacity":".37","stroke-width":1.4,"marker-end":"url(#flowArrow)"}))}
  flowSvg.appendChild(elt("circle",{cx:210,cy:210,r:62,fill:"#122f34",stroke:"#d3c28d","stroke-opacity":".5"}));
  flowSvg.appendChild(elt("text",{x:210,y:202,"text-anchor":"middle",fill:"#ead8a8","font-size":16}, "十二经脉"));
  flowSvg.appendChild(elt("text",{x:210,y:224,"text-anchor":"middle",fill:"#a9c4b9","font-size":11},"相接循行"));
