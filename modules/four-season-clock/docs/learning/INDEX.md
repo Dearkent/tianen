@@ -13,7 +13,7 @@
 | **FSC-L002** | 穴位 JSON、三维坐标、经络缺口与断点审查 | FSC-F02 / route audit | [第2课原文（固定 commit）](https://github.com/Dearkent/tianen/blob/d606b8a9b3c7ba1baf4d59bfe6df8bfb53fa4dad/modules/four-season-clock/docs/learning/LESSON-002-acupoint-json-route-audit.md) | [route-audit.js](https://github.com/Dearkent/tianen/blob/d606b8a9b3c7ba1baf4d59bfe6df8bfb53fa4dad/modules/four-season-clock/visual/route-audit.js) |
 
 | **FSC-L003** | 三维人体网格、三角面贴附、法线审查与光点弧长 | FSC-F03 / surface audit | [第3课原文（固定 commit）](https://github.com/Dearkent/tianen/blob/33377fc0de1b775ca3eaced1ce829b5ed37f6124/modules/four-season-clock/docs/learning/LESSON-003-surface-projection-arclength.md) | [surface-path.js](https://github.com/Dearkent/tianen/blob/33377fc0de1b775ca3eaced1ce829b5ed37f6124/modules/four-season-clock/visual/surface-path.js) |
-> 注意：第1课的 RC9.5 HTML 源码在其首次提交 \`7d462638df2409c90be9b23fe75c9c4eb5694270\` 中创建，以上链接指向创建第1课时的 \`4bdfc957…\` 快照，其内容相同；第2课的审查模块创建于 \`e8b27ba9c45d899ea4a47f0fc9e4dd34f6b1815a\`。
+> 注意：第1课的 RC9.5 HTML 源码在其首次提交 `7d462638df2409c90be9b23fe75c9c4eb5694270` 中创建，以上链接指向创建第1课时的 `4bdfc957…` 快照，其内容相同；第2课的审查模块创建于 `e8b27ba9c45d899ea4a47f0fc9e4dd34f6b1815a`。
 
 ## 正在做什么
 
@@ -39,7 +39,7 @@
 
 ## 每次交付必须补充的内容
 
-\`\`\`text
+```text
 课程编号：
 本次要解决的用户实际问题：
 关联功能任务编号：
@@ -50,7 +50,7 @@
 测试方法及真实结果：
 未解决问题和限制：
 可回溯的课程固定版本链接：
-\`\`\`
+```
 
 ## 归档注意事项
 
