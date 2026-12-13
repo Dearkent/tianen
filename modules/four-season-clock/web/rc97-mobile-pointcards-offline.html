@@ -443,7 +443,7 @@ try{
   if(!touchDown||Math.hypot(ev.clientX-touchDown[0],ev.clientY-touchDown[1])>7||!channelLayer.visible)return;
   const rect=renderer.domElement.getBoundingClientRect();pointer.set((ev.clientX-rect.left)/rect.width*2-1,-(ev.clientY-rect.top)/rect.height*2+1);
   picker.setFromCamera(pointer,camera);const hit=picker.intersectObjects(allDots.map(x=>x.marker),false)[0];
-  if(hit){const p=hit.object.userData;$('pickedPoint').textContent=p.code+' · '+p.name+' · '+chanNames[p.channel]+'经 · '+(atlas.points.find(q=>q.code===p.code)?.region||'部位待补充')+' · 穴位示意';chooseMeridian(p.channel);fscShowCard(p.code);updateShichen(true);}
+  if(hit){const p=hit.object.userData;$('pickedPoint').textContent=p.code+' · '+p.name+' · '+chanNames[p.channel]+'经 · '+(atlas.points.find(q=>q.code===p.code)?.region||'部位待补充')+' · 穴位示意';chooseMeridian(p.channel);fscShowCard(p.code);updateShichen(true);if(window.matchMedia('(max-width:760px)').matches)document.querySelector('#rc95-nav [data-tab="points"]')?.click();}
  });
  chooseMeridian(null);updateShichen(true);
  $('pickedPoint').textContent='经络循行模拟：102条局部贴体候选片段已载入，12条暂缓；点击穴位查看编号。';
