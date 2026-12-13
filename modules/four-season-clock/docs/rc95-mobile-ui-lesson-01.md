@@ -23,33 +23,33 @@ RC9.4 原来把所有控制项排成纵向长栏；手机用户要滚动很远�
 
 **HTML（HyperText Markup Language）** 描述页面包含哪些内容：
 
-\`\`\`html
+```html
 <input id="rc94-time" type="range" min="0" max="1439" step="1">
-\`\`\`
+```
 
 这里 <input> 是一个滑块；id 是它的唯一名称；min/max 允许选择一天中的 0–1439 分钟。
 
 **CSS（Cascading Style Sheets）** 控制视觉布局：
 
-\`\`\`css
+```css
 @media (max-width: 760px) {
   .rc95-nav { display: grid; }
   .stage { position: sticky; top: 0; }
 }
-\`\`\`
+```
 
 这代表：手机宽度场景下显示导航，并使三维人体在向下滚动时暂时停留。某些手机浏览器有动态地址栏，所以此版使用 svh 视口单位，同时给底部导航留出安全区域：
 
-\`\`\`css
+```css
 padding-bottom: calc(7px + env(safe-area-inset-bottom, 0px));
-\`\`\`
+```
 
 **JavaScript** 让用户操作改变状态：
 
-\`\`\`javascript
+```javascript
 const tab = document.querySelector('[data-tab="time"]');
 tab.addEventListener('click', () => show('time', true));
-\`\`\`
+```
 
 在 RC9.5，导航按钮不会重新加载另一份网页；它只改变当前显示的内容分区。
 
@@ -82,7 +82,7 @@ RC9.5 保持 RC9.4 内嵌的 **Three.js、OrbitControls、MakeHuman 网格、候
 
 ### 审查 B：HTML 元素的 ID 是否稳定？
 
-例如原程序一直调用 \`document.getElementById('channelGrid')\`。手机改版时把面板节点移动到另一个位置，**但不能擅自改掉这个 ID**，否则旧的 JS 会找不到它，出现无法选择经络的错误。
+例如原程序一直调用 `document.getElementById('channelGrid')`。手机改版时把面板节点移动到另一个位置，**但不能擅自改掉这个 ID**，否则旧的 JS 会找不到它，出现无法选择经络的错误。
 
 ### 审查 C：一份源码是否跨屏幕使用？
 
@@ -140,7 +140,7 @@ RC9.5 保持 RC9.4 内嵌的 **Three.js、OrbitControls、MakeHuman 网格、候
 ---
 
 源码：
-- \`web/rc95-mobile-learning-offline.html\`
-- \`tests/rc95-mobile-learning.test.mjs\`
+- `web/rc95-mobile-learning-offline.html`
+- `tests/rc95-mobile-learning.test.mjs`
 
-本分支：\`feature/four-season-clock-rc95-mobile-learning-20261213\`。未合并 main、未部署生产。
+本分支：`feature/four-season-clock-rc95-mobile-learning-20261213`。未合并 main、未部署生产。
