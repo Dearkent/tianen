@@ -1,0 +1,64 @@
+# 四时五季钟 · 学习课程总目录（永久入口）
+
+> **采用“一版一课、原文保留、可定位源码”制度。**
+> 版本：Learning Index v1.0 | 建立：2026-12-13 | 最后核对：2026-12-13
+>
+> 本目录是项目内学习归档的固定入口。每课具有编号、功能任务、原文路径、发布时源码 SHA、测试入口。以后新增课程追加，不覆盖已有课程编号或历史版本。内容有误时另记勘误，保留修订原因。
+
+## 课程回溯表
+
+| 课程 | 主题 | 关联版本/任务 | 历史课程原文 | 实际代码 |
+|---|---|---|---|---|
+| **FSC-L001** | 手机 UI、HTML/CSS/JS、文件格式与代码审查 | RC9.5 / 移动端分区 | [第1课原文（固定 commit）](https://github.com/Dearkent/tianen/blob/4bdfc957ed1662ce088c1ed2d323bcc4a48fa972/modules/four-season-clock/docs/rc95-mobile-ui-lesson-01.md) | [RC9.5 HTML](https://github.com/Dearkent/tianen/blob/4bdfc957ed1662ce088c1ed2d323bcc4a48fa972/modules/four-season-clock/web/rc95-mobile-learning-offline.html) |
+| **FSC-L002** | 穴位 JSON、三维坐标、经络缺点与断点审查 | FSC-F02 / route audit | [第2课原文（固定 commit）](https://github.com/Dearkent/tianen/blob/d606b8a9b3c7ba1baf4d59bfe6df8bfb53fa4dad/modules/four-season-clock/docs/learning/LESSON-002-acupoint-json-route-audit.md) | [route-audit.js](https://github.com/Dearkent/tianen/blob/d606b8a9b3c7ba1baf4d59bfe6df8bfb53fa4dad/modules/four-season-clock/visual/route-audit.js) |
+
+> 注意：第1课的 RC9.5 HTML 源码在其首次提交 \`7d462638df2409c90be9b23fe75c9c4eb5694270\` 中创建，以上链接指向创建第1课时的 \`4bdfc957…\` 快照，其内容相同；第2课的审查模块创建于 \`e8b27ba9c45d899ea4a47f0fc9e4dd34f6b1815a\`。
+
+## 正在做什么
+
+- **当前研发优先级**：功能正确性 → 经络/穴位三维完整度 → 时钟与人体功能合成 → 真机验收 → UI 美化。
+- [功能路线图与验收门槛](../FUNCTIONAL_ROADMAP.md)
+- [第1课（当前分支副本）](../rc95-mobile-ui-lesson-01.md)
+- [第2课（当前分支副本）](LESSON-002-acupoint-json-route-audit.md)
+- [经络数据审查源码](../../visual/route-audit.js)
+- [经络数据审查测试](../../tests/route-audit.test.cjs)
+
+## 后续课程安排（未完成，不可提前标记已学习）
+
+- FSC-L003：经络点如何贴在真人三维皮肤上（最近三角形投影、左右侧与表面曲线）。
+- FSC-L004：穴位知识结构、标准出处、传统主治与现代证据。
+- FSC-L005：时钟如何驱动三维人体：统一时间状态与路径弧长动画。
+- FSC-L006：模型分层：皮、筋、骨与古籍针刺深浅的区别。
+- FSC-L007：手机真机测试、WebGL 性能与异常恢复。
+- FSC-L008：时钟 + 人体经络合成验收，以及 UI/UX 最终打磨。
+
+课程编号代表学习顺序，不强迫一个功能恰好对应一版；只有代码和教学内容都存在、来源已记录才能标记“已归档”。
+
+## 每次交付必须补充的内容
+
+\`\`\`text
+课程编号：
+本次要解决的用户实际问题：
+关联功能任务编号：
+代码文件路径：
+基线提交 SHA / 新提交 SHA：
+新学的专业名词：
+关键代码 1–2 段及中文解释：
+测试方法及真实结果：
+未解决问题和限制：
+可回溯的课程固定版本链接：
+\`\`\`
+
+## 归档注意事项
+
+1. **Markdown (.md)** 是课程正文。人能直接阅读，GitHub 保留版本历史。
+2. **JavaScript (.js/.mjs) / JSON (.json)** 是功能或数据，不让讲义代替运行源码。
+3. **测试文件 (.test.cjs/.test.mjs)** 说明如何复现逻辑检查；测试未在 CI/Node 真正运行时要写明。
+4. **Commit SHA** 是某次提交的唯一身份；仅用分支名可能会随着更新而变，不能保证历史不变。
+5. 在后续资料中发现错误，创建“勘误/修订”，不悄悄把旧课覆盖并声称当时就正确。
+
+## 勘误表
+
+| 日期 | 课程 | 勘误内容 | 修订链接 |
+|---|---|---|---|
+| 2026-12-13 | — | 首次建立目录，暂无勘误 | — |
