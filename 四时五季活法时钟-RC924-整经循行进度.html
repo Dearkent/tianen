@@ -8951,7 +8951,7 @@ function segmentApproved(a,b){
 }
 function meridianLineModel(idx,view){
  const code=meridianCodes[idx],all=meridianAtlas[code]||[];
- const side=1;
+ const side=view==="front"?1:-1;
  const points=all.map(p=>({...pointOnSketch(p,side),source:p,isShown:viewCandidate(p,view)}));
  const edges=points.slice(1).map((p,i)=>({a:points[i],b:p,approved:segmentApproved(points[i].source,p.source),visible:points[i].isShown&&p.isShown}));
  return {code,points,edges};
@@ -9055,8 +9055,10 @@ function updateCenterHuman(index,season,time){
 let lastHumanFrame=0;
 function pulseHuman(ts){
  if(centerLifeEnabled&&document.visibilityState!=="hidden"&&flowGlow.getAttribute("d")){
-  const length=motionTrack.getTotalLength();
-  if(length>0){const ratio=currentFlowFraction,pt=motionTrack.getPointAtLength(ratio*length);
+  const pts=selectedWholeRoute?.points||[];
+  if(pts.length>1){
+   const progress=currentFlowFraction*(pts.length-1),k=Math.min(pts.length-2,Math.floor(progress)),t=progress-k;
+   const pt={x:pts[k].x+(pts[k+1].x-pts[k].x)*t,y:pts[k].y+(pts[k+1].y-pts[k].y)*t};
    movingDot.setAttribute("cx",pt.x);movingDot.setAttribute("cy",pt.y);
    movingHalo.setAttribute("cx",pt.x);movingHalo.setAttribute("cy",pt.y);
    if(!prefersQuiet?.matches&&ts-lastHumanFrame>60){flowGlow.setAttribute("stroke-opacity",String(.69+.19*Math.sin(ts/1000)));lastHumanFrame=ts}
