@@ -118,8 +118,23 @@ aside h2{font-family:serif;color:#e8dbbc}
  .rc100-subheading{bottom:118px;font-size:10px}
  .rc100-intro{padding:0 10px 9px}
 }
+
+/* RC10.1 mobile-first acceptance hotfix: real 3D body is the first content. */
+.rc98-mode{display:none!important}
+@media(max-width:760px){
+ body{display:flex;flex-direction:column}
+ body>header{order:0}
+ main{display:contents}
+ main>.stage{order:1;min-height:460px;height:min(69svh,680px);margin:8px 8px 0}
+ .rc100-five{order:2;padding:12px 8px 5px}
+ .rc100-intro{order:3;padding:5px 12px 9px}
+ main>section:last-child{order:4;margin:3px 8px 88px}
+ .rc95-nav{order:5}
+ .rc100-five article:first-child{grid-column:1/-1}
+ .rc95-stage-chip{max-width:70%;font-size:11px}
+}
 </style></head><body>
-<header><small>天恩一滴 · 三知园 / 四时生命仪 / RC9.6</small><h1>云息 · 生命循行</h1><p>天地为大宇宙，人身为小宇宙</p></header>
+<header><small>天恩一滴 · 三知园 / 四时生命仪 / RC10.1</small><h1>云息 · 生命循行</h1><p>天地为大宇宙，人身为小宇宙</p></header>
 <div class="rc100-five" aria-label="四时五季钟五项核心功能">
 <article><small>01 · 五季脏腑旺相</small><strong id="rc100-season">五季计算中</strong><p id="rc100-organ">节气分界及季末十八日归土；旺相规则另行审核</p></article>
 <article><small>02 · 经络当值</small><strong id="rc100-channel">正在读取时辰</strong><p>三维局部经络光流 · 模拟状态</p></article>
