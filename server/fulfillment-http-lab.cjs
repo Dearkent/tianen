@@ -3,7 +3,7 @@ const http=require('node:http');
 const fs=require('node:fs');
 const path=require('node:path');
 const {createLocalApi}=require('./local-api.cjs');
-const allowed=new Set(['catalog.list','address.list','cart.get','cart.set','cart.checkoutShipping','lab.customer.orders','lab.customer.detail','lab.customer.confirm','lab.admin.orders','lab.admin.ship','lab.admin.markTestPaid']);
+const allowed=new Set(['catalog.list','address.list','cart.get','cart.set','cart.checkoutShipping','lab.customer.orders','lab.customer.detail','lab.customer.confirm','lab.admin.orders','lab.admin.ship','lab.admin.updateTracking','lab.admin.markTestPaid']);
 function createFulfillmentHttpLab(service){
  const api=createLocalApi(service);
  const server=http.createServer(async(req,res)=>{
