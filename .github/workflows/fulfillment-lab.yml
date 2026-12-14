@@ -17,4 +17,4 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22.16.0'
-      - run: node --test tests/commerce.test.cjs tests/fulfillment-lab.test.cjs tests/fulfillment-http-lab.test.cjs
+      - run: node --test tests/commerce.test.cjs tests/fulfillment-lab.test.cjs tests/fulfillment-http-lab.test.cjs tests/fulfillment-isolated.test.cjs
