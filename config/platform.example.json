@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "platformId": "",
+    "companyName": "",
+    "brandName": "天恩一滴",
+    "miniProgramName": "天恩一滴",
+    "guardianName": "灵气十足"
+  },
+  "appearance": {
+    "theme": "song-minimal",
+    "logoAsset": ""
+  },
+  "contact": {
+    "customerService": ""
+  },
+  "legal": {
+    "copyright": "",
+    "termsVersion": "",
+    "privacyVersion": ""
+  },
+  "features": {
+    "realPaymentEnabled": false,
+    "productionMigrationEnabled": false
+  },
+  "configurationStatus": "example-only"
+}
