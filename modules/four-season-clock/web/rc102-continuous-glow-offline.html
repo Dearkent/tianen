@@ -503,50 +503,60 @@ try{
  const rc102Numeric=code=>Number((code||'').match(/\d+$/)?.[0]||0);
  function buildContinuousGuide(channel){
   if(rc102Guides.has(channel))return rc102Guides.get(channel);
-  const group=new T.Group(),routes=[];let joins=0;
-  const sides=[...new Set(motionChains.filter(c=>c.parts[0].channel===channel).map(c=>c.key.split(':')[1]))];
-  for(const side of sides){
-   const chains=motionChains.filter(c=>c.key===channel+':'+side).sort((a,b)=>rc102Numeric(a.parts[0].a)-rc102Numeric(b.parts[0].a));
-   const points=[];let bridges=0;
+  const group=new T.Group(),routes=[];let joins=0,reviewedSegments=0;
+  const sideNames=['negative-x','positive-x'];
+  const currentSource=allLines.filter(l=>l.channel===channel);
+  const audited=new Map(currentSource.map(l=>[l.side+':'+l.a+':'+l.b,l]));
+  for(const side of sideNames){
+   const sign=side==='negative-x'?-1:1;
+   const anchors=atlas.points
+    .filter(p=>p.channel===channel&&p.modeled&&p.reviewStatus==='candidate'&&byCode.has(p.code+':'+sign))
+    .sort((a,b)=>a.order-b.order);
+   if(anchors.length<2)continue;
+   const points=[];
    const append=q=>{if(!points.length||points[points.length-1].distanceTo(q)>.0001)points.push(q.clone());};
-   for(const chain of chains){
-    const start=chain.parts[0].points[0];
-    if(points.length){
-     const previous=points[points.length-1];
-     const chord=previous.distanceTo(start);
-     if(chord>.0001){
-      // Existing route topology has a gap. Render a distinctly orange, approximate
-      // surface-following teaching connector; do NOT add it to the audited JSON.
-      const steps=Math.max(5,Math.min(45,Math.ceil(chord/.09)));
-      const bridgePts=[previous.clone()];
-      for(let i=1;i<steps;i++){
-       const p=previous.clone().lerp(start,i/steps);
-       const snapped=surface(p,.03);
-       bridgePts.push(snapped.point.clone());append(snapped.point);
-      }
-      append(start);bridgePts.push(start.clone());
-      const geo=new T.BufferGeometry().setFromPoints(bridgePts);
-      const dashed=new T.Line(geo,new T.LineDashedMaterial({color:0xf1bc75,dashSize:.12,gapSize:.075,transparent:true,opacity:.9,depthTest:false,depthWrite:false}));
-      dashed.computeLineDistances();dashed.renderOrder=11;group.add(dashed);
-      bridges++;joins++;
-     }
+   for(let i=0;i<anchors.length-1;i++){
+    const a=anchors[i],b=anchors[i+1];
+    const existing=audited.get(side+':'+a.code+':'+b.code);
+    if(existing){
+     for(const p of existing.points)append(p);
+     reviewedSegments++;
+     continue;
     }
-    for(const segment of chain.parts)for(const p of segment.points)append(p);
+    // This gap has no audited geometry. A visual teaching link is generated
+    // from actual modeled atlas anchors, then independently surface projected.
+    // It is highlighted as uncalibrated and NEVER added to the reviewed dataset.
+    const start=byCode.get(a.code+':'+sign).point,end=byCode.get(b.code+':'+sign).point;
+    const dist=start.distanceTo(end);
+    const steps=Math.min(65,Math.max(6,Math.ceil(dist/.085)));
+    const bridgePts=[start.clone()];
+    append(start);
+    for(let j=1;j<steps;j++){
+     const guess=start.clone().lerp(end,j/steps);
+     const result=surface(guess,.028);
+     bridgePts.push(result.point.clone());append(result.point);
+    }
+    bridgePts.push(end.clone());append(end);
+    const dashed=new T.Line(new T.BufferGeometry().setFromPoints(bridgePts),
+       new T.LineDashedMaterial({color:0xe4b16c,dashSize:.09,gapSize:.055,transparent:true,opacity:.72,depthTest:false,depthWrite:false}));
+    dashed.computeLineDistances();dashed.renderOrder=13;group.add(dashed);
+    joins++;
    }
    if(points.length<2)continue;
-   // Generate high-quality glowing tube meshes, not thin browser-default 1px lines.
    const curve=new T.CatmullRomCurve3(points,false,'centripetal',.32);
-   const segments=Math.max(55,Math.min(850,points.length*3));
-   const halo=new T.Mesh(new T.TubeGeometry(curve,segments,.032,5,false),new T.MeshBasicMaterial({color:0x3acbbf,transparent:true,opacity:.18,depthTest:false,depthWrite:false,blending:T.AdditiveBlending}));
-   const core=new T.Mesh(new T.TubeGeometry(curve,segments,.011,5,false),new T.MeshBasicMaterial({color:0x80fbea,transparent:true,opacity:.89,depthTest:false,depthWrite:false,blending:T.AdditiveBlending}));
+   const segments=Math.max(90,Math.min(900,points.length*3));
+   const halo=new T.Mesh(new T.TubeGeometry(curve,segments,.033,5,false),
+       new T.MeshBasicMaterial({color:0x3fe7da,transparent:true,opacity:.3,depthTest:false,depthWrite:false,blending:T.AdditiveBlending}));
+   const core=new T.Mesh(new T.TubeGeometry(curve,segments,.014,6,false),
+       new T.MeshBasicMaterial({color:0x8affef,transparent:true,opacity:.98,depthTest:false,depthWrite:false,blending:T.AdditiveBlending}));
    halo.renderOrder=9;core.renderOrder=10;group.add(halo,core);
-   const light=new T.Sprite(new T.SpriteMaterial({map:glowTexture,color:0xffe69f,transparent:true,opacity:.9,depthTest:false,depthWrite:false,blending:T.AdditiveBlending}));
-   light.scale.set(.23,.23,1);light.renderOrder=15;group.add(light);
+   const light=new T.Sprite(new T.SpriteMaterial({map:glowTexture,color:0xffe69f,transparent:true,opacity:1,depthTest:false,depthWrite:false,blending:T.AdditiveBlending}));
+   light.scale.set(.22,.22,1);light.renderOrder=15;group.add(light);
    const cumulative=[0];for(let i=1;i<points.length;i++)cumulative.push(cumulative[i-1]+points[i].distanceTo(points[i-1]));
    routes.push({channel,side,light,points,cumulative,length:cumulative[cumulative.length-1],phase:.02});
   }
   channelLayer.add(group);
-  const obj={channel,group,routes,joins};
+  const obj={channel,group,routes,joins,reviewedSegments};
   rc102Guides.set(channel,obj);
   return obj;
  }
@@ -615,7 +625,7 @@ try{
    chainCount+=segments.filter(e=>!destinations.has(e.a)).length;
   }
   const independentBreaks=Math.max(0,chainCount-sideGroups.size);
-  const coverageLabel=chainCount?('连续教学光路已显示 · '+independentBreaks+' 处待校准连接'):'暂无贴体片段';
+  const coverageLabel=activeGuide.routes.length?('经络示意光路已连贯 · '+activeGuide.joins+' 处待校准连接'):'暂无可用候选路线';
   const statusLabel=$('rc98-coverage');
   statusLabel.replaceChildren();
   const strong=document.createElement('strong');strong.textContent=chanNames[cur]+'经 · '+coverageLabel;
@@ -662,8 +672,9 @@ try{
   }
   const pulse=1+.16*Math.sin(elapsed*3.5);
   rc102FocusGlow.scale.set(.46*pulse,.46*pulse,1);
-  rc102FocusGlow.visible=enabled&&rc102FocusCore.visible;
-  rc102FocusCore.visible=channelLayer.visible&&rc102FocusCore.visible;
+  const hasFocus=Boolean(byCode.size);
+  rc102FocusGlow.visible=enabled&&hasFocus;
+  rc102FocusCore.visible=channelLayer.visible&&hasFocus;
  }
  const solid=new T.MeshStandardMaterial({color:0xa5c9c8,roughness:.56,metalness:.05,transparent:true,opacity:.84,side:T.DoubleSide});
  let mode="mist",spin=false,paused=document.hidden,raf=0,last=0,elapsed=0,lastClockTick=-1;
