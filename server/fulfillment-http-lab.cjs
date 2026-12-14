@@ -15,7 +15,8 @@ function createFulfillmentHttpLab(service){
   const send=(status,body)=>{res.writeHead(status,{'Content-Type':'application/json; charset=utf-8'});res.end(JSON.stringify(body));};
   if(req.socket.remoteAddress!=='127.0.0.1'||req.headers.host!==host)return send(403,{ok:false,code:'LOCAL_ONLY'});
   const files={'/':['index.html','text/html; charset=utf-8'],'/app.js':['app.js','text/javascript; charset=utf-8'],'/style.css':['style.css','text/css; charset=utf-8']};
-  if(req.method==='GET'&&Object.hasOwn(files,req.url)){try{const [name,type]=files[req.url];const body=fs.readFileSync(path.join(__dirname,'../admin/fulfillment-lab',name));res.writeHead(200,{'Content-Type':type});return res.end(body);}catch{return send(500,{ok:false,code:'ASSET_MISSING'});}}
+  const pathname=typeof req.url==='string'?req.url.split('?')[0]:'';
+  if(req.method==='GET'&&Object.hasOwn(files,pathname)){try{const [name,type]=files[pathname];const body=fs.readFileSync(path.join(__dirname,'../admin/fulfillment-lab',name));res.writeHead(200,{'Content-Type':type});return res.end(body);}catch{return send(500,{ok:false,code:'ASSET_MISSING'});}}
   if(req.method!=='POST'||req.url!=='/api')return send(404,{ok:false,code:'NOT_FOUND'});
   // No CORS. The exact browser origin or the WeChat DevTools service origin is accepted.
   const origin=req.headers.origin;
