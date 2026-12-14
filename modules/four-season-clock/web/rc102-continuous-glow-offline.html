@@ -534,6 +534,10 @@ try{
     for(let j=1;j<steps;j++){
      const guess=start.clone().lerp(end,j/steps);
      const result=surface(guess,.028);
+     // Keep the two modeled sides from crossing the body midline during
+     // unverified interpolation. This is a display-only constraint.
+     const minOffset=guess.y>2.4&&guess.y<5.5?.13:.07;
+     if(result.point.x*sign<minOffset)result.point.x=sign*minOffset;
      bridgePts.push(result.point.clone());append(result.point);
     }
     bridgePts.push(end.clone());append(end);
