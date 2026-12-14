@@ -5,8 +5,9 @@ const labels={RESERVED:'待模拟付款',READY:'待发货',SHIPPED:'已发货',R
 const cents=n=>(n/100).toFixed(2);
 Page({
  data:{connected:false,busy:false,message:'',products:[],cart:[],addresses:[],orders:[],total:'0.00',pending:false},
- onShow(){if(this._token&&!this._busy)this.refresh();},
- onUnload(){this._closed=true;this._token='';this._pending=null;},
+ onShow(){if(this._token&&!this._busy)this.refresh();clearInterval(this._poll);this._poll=setInterval(()=>{if(this._token&&!this._busy&&!this._pending&&!this._closed)this.work(async()=>{await this.load();});},5000);},
+ onHide(){clearInterval(this._poll);},
+ onUnload(){clearInterval(this._poll);this._closed=true;this._token='';this._pending=null;},
  tokenInput(e){if(!this._busy)this._input=e.detail.value.trim();},
  api(action,payload={}){
   const token=this._token;
@@ -14,7 +15,7 @@ Page({
  },
  async work(fn){
   if(this._busy||this._closed)return;this._busy=true;this.setData({busy:true,message:''});
-  try{await fn();}catch(e){if(!this._closed)this.setData({message:'操作未确认：'+e.message+'。请刷新核对订单；不要重复下单。'});}
+  try{await fn();}catch(e){if(e.message==='UNAUTHENTICATED'){this._token='';this._input='';if(!this._closed)this.setData({connected:false,products:[],cart:[],addresses:[],orders:[]});}if(!this._closed)this.setData({message:'操作未确认：'+e.message+'。请刷新核对订单；不要重复下单。'});}
   finally{this._busy=false;if(!this._closed)this.setData({busy:false,pending:!!this._pending});}
  },
  connect(){if(this._busy)return;const t=this._input||'';if(!/^[a-f0-9]{64}$/.test(t)){this.setData({message:'请输入本机终端生成的客户测试令牌'});return;}this.work(async()=>{this._token=t;this._pending=null;try{await this.load();this.setData({connected:true,message:'已连接共同订单服务'});}catch(e){this._token='';this.setData({connected:false,products:[],cart:[],addresses:[],orders:[]});throw e;}});},
