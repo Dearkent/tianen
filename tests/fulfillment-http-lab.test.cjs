@@ -25,9 +25,21 @@ test('two HTTP clients share order, shipping and simulated settlement',async()=>
   await ok(m,'lab.admin.markTestPaid',{id:o.id});
   await ok(m,'lab.admin.ship',{orderId:o.id,carrier:'测试快递',tracking:'TEST123456'});
   const shipped=(await ok(u,'lab.customer.orders'))[0];assert.equal(shipped.status,'SHIPPED');assert.equal(shipped.logistics.tracking,'TEST123456');
+  assert.equal(shipped.logistics.revision,1);
+  assert.equal(s.getOrder(u,o.id).status,'SHIPPED');
+  assert.equal(s.listOrders(u)[0].status,'SHIPPED');
+  const correction={orderId:o.id,carrier:'测试快递',tracking:'TEST987654',expectedRevision:1};
+  assert.equal((await call(u,'lab.admin.updateTracking',correction)).code,'FORBIDDEN');
+  await ok(m,'lab.admin.updateTracking',correction);
+  assert.equal((await call(m,'lab.admin.updateTracking',correction)).code,'TRACKING_CHANGED');
+  const updated=await ok(u,'lab.customer.detail',{id:o.id});
+  assert.equal(updated.logistics.tracking,'TEST987654');assert.equal(updated.logistics.revision,2);
+  assert.equal(s.orderDetail(u,o.id).logistics.tracking,'TEST987654');
   const received=await ok(u,'lab.customer.confirm',{id:o.id});assert.equal(received.status,'RECEIVED');assert.equal(received.settlement.gross_cents,13800);assert.equal(received.realPaymentEnabled,false);
   assert.deepEqual((await ok(u,'lab.customer.confirm',{id:o.id})).settlement,received.settlement);
   assert.equal((await ok(m,'lab.admin.orders'))[0].status,'RECEIVED');
+  assert.equal(s.getOrder(u,o.id).status,'RECEIVED');
+  assert.equal((await call(m,'lab.admin.updateTracking',{...correction,expectedRevision:2})).code,'INVALID_STATE');
   assert.equal(s.listProducts()[0].available,4);
   assert.equal((await call(m,'payment.request')).code,'ACTION_NOT_ALLOWED');
  }finally{if(server)await server.close();s.close();}
